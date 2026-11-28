@@ -160,6 +160,30 @@
 - 安装 Docker 与 compose，启动 MySQL、Redis、Nacos、RocketMQ 并验证连通。
 - 补齐 5 个 Schema 的完整表结构与索引。
 
+## 2026-11-28 · D4 中间件部署与建表
+
+### 今日完成
+
+- 修复 VMware 虚拟网络：禁用 VMnet1/VMnet8 上的雷神 NDIS 过滤器，`VMnet8` 恢复 `192.168.30.1`，`VMware NAT Service` 设为自动启动。
+- VM 通过 NAT 联网，配置为固定内网地址并启用 SSH 密钥登录；账号密码保存在本地凭据文件，未入库。
+- VM 安装 Docker 29.10.1 + Compose v5.8.1，配置国内镜像加速。
+- MySQL 8.0.36、Redis 7.2.5、Nacos 2.3.2 以 Docker 启动，三个容器均为 healthy。
+- RocketMQ 5.2.0 因 Docker Hub 不可达、镜像站缺少最后一个大层，改用官方二进制包 + systemd 运行，NameServer 9876、Broker 10911 正常注册为 `V5_2_0`。
+- 补齐 `deploy/sql/02-user.sql` 至 `06-admin.sql`：用户 2 表、交易 11 表、营销 7 表、结算 1 表、后台 2 表，共 23 张表。
+- 验证结果：MySQL 5 个 Schema 建表成功；Redis `PONG`；Nacos readiness `OK`；RocketMQ `clusterList` 显示 `DefaultCluster / broker-a / V5_2_0`；Windows 到 3306/6379/8848/9876/10911 端口全部连通。
+
+### 遇到的问题
+
+1. 重启 Windows 后 `VMware NAT Service` 又变成 Stopped，已将其启动类型改为 Automatic。
+2. Docker Hub 在 VM 内被拒绝连接，三个国内镜像站中仅前两个可用；RocketMQ 镜像最后的大层始终拉不下来，改为二进制部署。
+3. RocketMQ 默认 JVM 参数为 4G/8G，已下调为 NameServer 1G、Broker 2G，适配 8G 内存的 VM。
+
+### 下一步（D5）
+
+- 创建父 POM 与 `popdrop-framework` 基础模块。
+- 搭建 `popdrop-user` 服务：注册、登录、JWT、双拦截器，注册到 Nacos。
+- 搭建 `popdrop-gateway`：路由到 user，验证网关连通。
+
 ### 环境备忘
 
 | 项 | 值 |
@@ -169,4 +193,4 @@
 | Node / npm | v25.9.0 / 11.12.1 |
 | Git | 2.54.0，全局身份已配置 |
 | 前端构建 | Vite 5（Node 18+） |
-| 中间件 | 待新建 Linux VM + Docker |
+| 中间件 | Ubuntu 22.04.5 VM + Docker：MySQL 8.0.36、Redis 7.2.5、Nacos 2.3.2、RocketMQ 5.2.0 |
