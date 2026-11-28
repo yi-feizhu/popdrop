@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>购物车 · PopDrop</title>
+  <link rel="stylesheet" href="./styles/site.css" />
+</head>
+<body class="cart-page">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">P</span>
+        <span class="brand-name">PopDrop</span>
+      </a>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>搜索限量款 / 品牌 / 系列</span>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-link" href="./index.html">首页</a>
+        <a class="nav-link" href="./mall.html">商城</a>
+        <a class="nav-link" href="./calendar.html">发售日历</a>
+        <a class="nav-link" href="./drop.html">活动</a>
+        <a class="nav-link nav-cart is-active" href="./cart.html">购物车<span class="cart-badge" data-cart-count hidden>0</span></a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" type="button" aria-label="消息">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        </button>
+        <a class="avatar" href="./profile.html">阿</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="cart-head">
+      <div>
+        <div class="breadcrumb"><a href="./index.html">首页</a><span>/</span><span>购物车</span></div>
+        <h1 class="page-title">购物车</h1>
+        <p class="page-desc">勾选商品后一起结算，支持修改数量与删除。</p>
+      </div>
+      <button class="cart-edit" type="button" id="editBtn">编辑</button>
+    </div>
+
+    <section class="cart-card" id="cartCard">
+      <div class="cart-list-head">
+        <span>商品信息</span>
+        <span id="cartItemCount">共 0 件</span>
+      </div>
+      <div id="cartList"></div>
+    </section>
+
+    <section class="cart-card cart-empty" id="cartEmpty" hidden>
+      <img src="../../popdrop-web/public/assets/product-03.jpg" alt="空购物车插画" />
+      <h2>购物车还是空的</h2>
+      <p>去商城挑一件喜欢的潮玩吧</p>
+      <a class="btn btn-yellow" href="./mall.html">去商城逛逛</a>
+    </section>
+  </main>
+
+  <div class="cart-settle" id="cartSettle" hidden>
+    <div class="cart-settle-inner">
+      <label class="cart-all">
+        <input type="checkbox" id="selectAll" />
+        <span>全选</span>
+      </label>
+      <span class="cart-selected">已选 <b id="selectedCount">0</b> 件</span>
+      <div class="cart-summary">
+        合计
+        <strong id="cartTotal">¥0</strong>
+      </div>
+      <button class="btn btn-yellow" type="button" id="checkoutBtn" disabled>去结算</button>
+    </div>
+  </div>
+
+  <nav class="bottom-tab">
+    <a class="tab-item" href="./index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg>
+      <span>首页</span>
+    </a>
+    <a class="tab-item" href="./mall.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>商城</span>
+    </a>
+    <a class="tab-item" href="./calendar.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+      <span>发售日历</span>
+    </a>
+    <a class="tab-item" href="./drop.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+      <span>活动</span>
+    </a>
+    <a class="tab-item tab-cart is-active" href="./cart.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H6"/></svg>
+      <span>购物车</span>
+      <em class="tab-badge" data-cart-count hidden>0</em>
+    </a>
+  </nav>
+
+  <script src="./scripts/cart.js"></script>
+  <script>
+    const cart = window.PopDropCart;
+    const cartList = document.getElementById("cartList");
+    const cartCard = document.getElementById("cartCard");
+    const cartEmpty = document.getElementById("cartEmpty");
+    const cartSettle = document.getElementById("cartSettle");
+    const cartItemCount = document.getElementById("cartItemCount");
+    const selectAll = document.getElementById("selectAll");
+    const selectedCount = document.getElementById("selectedCount");
+    const cartTotal = document.getElementById("cartTotal");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const editBtn = document.getElementById("editBtn");
+    let editing = false;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[char]));
+    }
+
+    function renderSummary() {
+      const items = cart.getItems();
+      const selected = items.filter((item) => item.selected);
+      selectedCount.textContent = String(cart.getSelectedCount());
+      cartTotal.textContent = cart.formatPrice(cart.getTotal());
+      selectAll.checked = items.length > 0 && selected.length === items.length;
+      selectAll.indeterminate = selected.length > 0 && selected.length < items.length;
+      checkoutBtn.disabled = selected.length === 0;
+      checkoutBtn.textContent = editing ? "删除选中" : "去结算";
+    }
+
+    function render() {
+      const items = cart.getItems();
+      const hasItems = items.length > 0;
+      cartCard.hidden = !hasItems;
+      cartEmpty.hidden = hasItems;
+      cartSettle.hidden = !hasItems;
+      editBtn.hidden = !hasItems;
+      if (!hasItems) {
+        editing = false;
+        editBtn.textContent = "编辑";
+        return;
+      }
+
+      cartItemCount.textContent = `共 ${cart.getCount()} 件`;
+      cartList.innerHTML = items.map((item) => `
+        <article class="cart-row">
+          <label class="cart-check">
+            <input class="cart-select" type="checkbox" data-sku-id="${escapeHtml(item.skuId)}" ${item.selected ? "checked" : ""} />
+          </label>
+          <img class="cart-thumb" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" />
+          <div class="cart-info">
+            <h3>${escapeHtml(item.name)}</h3>
+            <p>${escapeHtml(item.spec)}</p>
+            <span class="cart-unit">${cart.formatPrice(item.price)}</span>
+          </div>
+          <div class="cart-actions">
+            <div class="cart-qty">
+              <button type="button" data-action="minus" data-sku-id="${escapeHtml(item.skuId)}" ${item.quantity <= 1 ? "disabled" : ""}>−</button>
+              <span>${item.quantity}</span>
+              <button type="button" data-action="plus" data-sku-id="${escapeHtml(item.skuId)}">+</button>
+            </div>
+            <span class="cart-subtotal">${cart.formatPrice(item.price * item.quantity)}</span>
+            <button class="cart-delete" type="button" data-action="delete" data-sku-id="${escapeHtml(item.skuId)}">删除</button>
+          </div>
+        </article>
+      `).join("");
+
+      renderSummary();
+    }
+
+    cartList.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-action]");
+      if (!button) return;
+      const skuId = button.dataset.skuId;
+      const action = button.dataset.action;
+      if (action === "delete") {
+        cart.remove(skuId);
+        cart.toast("已从购物车删除");
+        render();
+        return;
+      }
+      if (action === "minus" || action === "plus") {
+        const item = cart.getItems().find((it) => String(it.skuId) === String(skuId));
+        if (!item) return;
+        cart.updateQuantity(skuId, item.quantity + (action === "plus" ? 1 : -1));
+        render();
+      }
+    });
+
+    cartList.addEventListener("change", (event) => {
+      if (event.target.matches(".cart-select")) {
+        cart.toggleSelect(event.target.dataset.skuId, event.target.checked);
+        render();
+      }
+    });
+
+    selectAll.addEventListener("change", () => {
+      cart.toggleAll(selectAll.checked);
+      render();
+    });
+
+    editBtn.addEventListener("click", () => {
+      editing = !editing;
+      editBtn.textContent = editing ? "完成" : "编辑";
+      renderSummary();
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      const selected = cart.getSelectedItems();
+      if (selected.length === 0) {
+        cart.toast("请先选择商品");
+        return;
+      }
+      if (editing) {
+        selected.forEach((item) => cart.remove(item.skuId));
+        cart.toast("已删除选中商品");
+        editing = false;
+        editBtn.textContent = "编辑";
+        render();
+        return;
+      }
+      cart.setCheckout(selected);
+      window.location.href = "./confirm.html";
+    });
+
+    render();
+  </script>
+</body>
+</html>

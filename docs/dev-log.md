@@ -95,6 +95,39 @@
 - `docs/screenshots/profile-desktop.png`
 - `docs/screenshots/profile-mobile.png`
 
+## 2026-11-28 · D3 补充：独立商城与购物车
+
+### 今日完成
+
+- 新增 `mall.html`：顶部搜索、8 个分类圆形入口、桌面左侧分类栏、移动端横向胶囊、综合/销量/价格排序、16 个商品、加购「+」按钮。
+- 新增 `cart.html` 与 `scripts/cart.js`：localStorage 购物车、顶部与底部角标、勾选/全选、数量步进、删除、合计、编辑模式、空购物车、去结算。
+- 商品详情页新增「加入购物车」与数量步进器，「立即购买」写入 `popdrop_checkout` 后进入确认订单。
+- 确认订单页读取 `popdrop_checkout`，支持多商品展示、动态商品金额、券门槛判断与实付计算。
+- 统一所有页面顶部导航为：首页 → 商城 → 发售日历 → 活动 → 购物车（角标）→ 铃铛 → 头像。
+- 统一移动端底部 Tab 为：首页 → 商城 → 发售日历 → 活动 → 购物车；「我的」「券包」改从头像与个人中心进入。
+- 删除全部 `index.html#hot` 链接，商城入口统一指向 `mall.html`。
+- 首页四个热门商品卡与商城商品卡的「+」均接入购物车。
+
+### 遇到的问题
+
+1. PowerShell 5 批量替换时按 GBK 读取脚本，导致导航中文乱码；改用 Python 以 UTF-8 重写导航块修复。
+2. 商城移动端分类胶囊的 min-content 把页面撑到 628px；给 `.mall-layout > *` 与 `.mall-content` 加 `min-width: 0` 后恢复 390px。
+3. 移动端结算条最初隐藏「已选 N 件」，与验收要求不符；已恢复显示并验证不拥挤。
+
+### 验证结果
+
+- 9 个页面在 1440px 与 390px 下 `scrollWidth === innerWidth`，无横向滚动。
+- 顶部与底部导航顺序一致，当前页 active 正确；所有页面均引入 `cart.js`，无 `#hot` 链接。
+- 商城 16 个商品、8 个分类；销量排序首个为「迷你萌粒盲盒」，筛选「迷你萌粒」剩 3 件。
+- 加购后角标 3 → 4；购物车合计 ¥806 → ¥1205；去结算后确认页展示 3 件商品、合计 ¥1155。
+- 全选后 3 件、合计 ¥747；清空购物车后空状态显示、结算条与角标隐藏。
+
+### 交付截图
+
+- `docs/screenshots/home.png`、`home-mobile.png`
+- `docs/screenshots/mall-desktop.png`、`mall-mobile.png`
+- `docs/screenshots/cart-desktop.png`、`cart-mobile.png`
+
 ### 环境备忘
 
 | 项 | 值 |

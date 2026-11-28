@@ -38,11 +38,12 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <span>搜索限量款 / 品牌 / 系列</span>
       </div>
-      <nav class="nav-links">
+                  <nav class="nav-links">
         <a class="nav-link" href="./index.html">首页</a>
+        <a class="nav-link" href="./mall.html">商城</a>
         <a class="nav-link" href="./calendar.html">发售日历</a>
-        <a class="nav-link" href="./index.html#hot">商城</a>
         <a class="nav-link" href="./drop.html">活动</a>
+        <a class="nav-link nav-cart" href="./cart.html">购物车<span class="cart-badge" data-cart-count hidden>0</span></a>
       </nav>
       <div class="top-actions">
         <button class="icon-btn" type="button" aria-label="提醒">
@@ -81,15 +82,7 @@
             <h2>商品清单</h2>
             <span class="tag">余量抢购订单</span>
           </div>
-          <div class="order-item">
-            <img src="../../popdrop-web/public/assets/product-01.jpg" alt="奶油熊黄帽兜限定款" />
-            <div class="order-item-info">
-              <h3>奶油熊 · 黄帽兜限定款</h3>
-              <p>黄帽兜 ｜ 标准 21cm ｜ 数量 ×1</p>
-              <p>发货仓：广州仓 ｜ 预计 48 小时内发出</p>
-            </div>
-            <span class="order-item-price">¥399</span>
-          </div>
+          <div id="confirmItems"></div>
         </section>
 
         <section class="card">
@@ -98,21 +91,21 @@
             <a class="section-more" href="./coupons.html">去券包看看 →</a>
           </div>
           <div class="coupon-select">
-            <span>已选：满 300 减 50</span>
-            <strong>-¥50</strong>
+            <span id="selectedCouponText">已选：满 300 减 50</span>
+            <strong id="couponDiscountText">-¥50</strong>
           </div>
           <div class="coupon-picker">
-            <button class="coupon-choice is-selected" type="button" data-discount="50">
+            <button class="coupon-choice is-selected" type="button" data-discount="50" data-threshold="300" data-label="满 300 减 50">
               <span class="radio"></span>
               <span>满 300 减 50　全场通用</span>
               <b style="margin-left: auto;">-¥50</b>
             </button>
-            <button class="coupon-choice" type="button" data-discount="80">
+            <button class="coupon-choice" type="button" data-discount="80" data-threshold="500" data-label="满 500 减 80">
               <span class="radio"></span>
               <span>满 500 减 80　潮玩全场</span>
               <b style="margin-left: auto;">-¥80</b>
             </button>
-            <button class="coupon-choice" type="button" data-discount="0">
+            <button class="coupon-choice" type="button" data-discount="0" data-threshold="0" data-label="未使用优惠券">
               <span class="radio"></span>
               <span>不使用优惠券</span>
               <b style="margin-left: auto;">-¥0</b>
@@ -127,7 +120,7 @@
             <h2>金额明细</h2>
           </div>
           <div class="amount-list">
-            <div class="amount-row"><span>商品金额</span><span>¥399.00</span></div>
+            <div class="amount-row"><span>商品金额</span><span id="originAmount">¥399.00</span></div>
             <div class="amount-row"><span>优惠券</span><span id="discountText">-¥50.00</span></div>
             <div class="amount-row"><span>运费</span><span>¥0.00</span></div>
             <div class="amount-row total"><span>应付金额</span><strong id="totalText">¥349</strong></div>
@@ -152,47 +145,108 @@
     <span>素材为 AI 生成占位图，上线前替换</span>
   </footer>
 
-  <nav class="bottom-tab">
+      <nav class="bottom-tab">
     <a class="tab-item" href="./index.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg>
       <span>首页</span>
     </a>
-    <a class="tab-item" href="./calendar.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
-      <span>日历</span>
-    </a>
-    <a class="tab-item" href="./index.html#hot">
+    <a class="tab-item" href="./mall.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
       <span>商城</span>
     </a>
-    <a class="tab-item is-active" href="./coupons.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/><path d="M13 7v2M13 13v2M13 19v2"/></svg>
-      <span>券包</span>
+    <a class="tab-item" href="./calendar.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+      <span>发售日历</span>
     </a>
-    <a class="tab-item" href="./profile.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
-      <span>我的</span>
+    <a class="tab-item" href="./drop.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+      <span>活动</span>
+    </a>
+    <a class="tab-item tab-cart" href="./cart.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H6"/></svg>
+      <span>购物车</span>
+      <em class="tab-badge" data-cart-count hidden>0</em>
     </a>
   </nav>
 
+  <script src="./scripts/cart.js"></script>
   <script>
-    let discount = 50;
-    const price = 399;
+    const cart = window.PopDropCart;
+    const fallbackItems = [{
+      skuId: "5001-YH-STD",
+      name: "奶油熊 · 黄帽兜限定款",
+      spec: "黄帽兜 / 标准 21cm",
+      price: 399,
+      image: "../../popdrop-web/public/assets/product-01.jpg",
+      quantity: 1
+    }];
+
+    const checkout = cart.getCheckout();
+    const items = checkout.length > 0 ? checkout : fallbackItems;
+    const origin = items.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0);
+
+    const confirmItems = document.getElementById("confirmItems");
+    confirmItems.innerHTML = items.map((item) => `
+      <div class="order-item">
+        <img src="${item.image}" alt="${item.name}" />
+        <div class="order-item-info">
+          <h3>${item.name}</h3>
+          <p>${item.spec} ｜ 数量 ×${item.quantity}</p>
+          <p>发货仓：广州仓 ｜ 预计 48 小时内发出</p>
+        </div>
+        <span class="order-item-price">${cart.formatPrice(Number(item.price) * Number(item.quantity))}</span>
+      </div>
+    `).join("");
+
+    const originAmount = document.getElementById("originAmount");
     const discountText = document.getElementById("discountText");
     const totalText = document.getElementById("totalText");
     const payTotalText = document.getElementById("payTotalText");
+    const selectedCouponText = document.getElementById("selectedCouponText");
+    const couponDiscountText = document.getElementById("couponDiscountText");
+    let discount = 50;
+    let threshold = 300;
+    let couponLabel = "满 300 减 50";
 
     function renderAmount() {
-      discountText.textContent = `-¥${discount.toFixed(2)}`;
-      totalText.textContent = `¥${price - discount}`;
-      payTotalText.textContent = `¥${price - discount}`;
+      const applied = origin >= threshold ? discount : 0;
+      const total = Math.max(0, origin - applied);
+      discountText.textContent = `-¥${applied.toFixed(2)}`;
+      couponDiscountText.textContent = `-¥${applied}`;
+      totalText.textContent = `¥${total}`;
+      payTotalText.textContent = `¥${total}`;
     }
+
+    originAmount.textContent = cart.formatPrice(origin);
+    selectedCouponText.textContent = `已选：${couponLabel}`;
+
+    if (origin < 300) {
+      const choices = Array.from(document.querySelectorAll(".coupon-choice"));
+      choices.forEach((el) => el.classList.remove("is-selected"));
+      const zeroChoice = choices.find((el) => Number(el.dataset.discount) === 0);
+      zeroChoice.classList.add("is-selected");
+      discount = 0;
+      threshold = 0;
+      couponLabel = "未使用优惠券";
+      selectedCouponText.textContent = "未使用优惠券";
+    }
+
+    renderAmount();
 
     document.querySelectorAll(".coupon-choice").forEach((el) => {
       el.addEventListener("click", () => {
+        const thresholdValue = Number(el.dataset.threshold) || 0;
+        const discountValue = Number(el.dataset.discount) || 0;
+        if (origin < thresholdValue) {
+          cart.toast(`满 ¥${thresholdValue} 可用`);
+          return;
+        }
         document.querySelectorAll(".coupon-choice").forEach((x) => x.classList.remove("is-selected"));
         el.classList.add("is-selected");
-        discount = Number(el.dataset.discount);
+        discount = discountValue;
+        threshold = thresholdValue;
+        couponLabel = el.dataset.label;
+        selectedCouponText.textContent = discountValue === 0 ? "未使用优惠券" : `已选：${couponLabel}`;
         renderAmount();
       });
     });

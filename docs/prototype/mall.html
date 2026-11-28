@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>商城 · PopDrop</title>
+  <link rel="stylesheet" href="./styles/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">P</span>
+        <span class="brand-name">PopDrop</span>
+      </a>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>搜索潮玩 / 品牌 / 系列</span>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-link" href="./index.html">首页</a>
+        <a class="nav-link is-active" href="./mall.html">商城</a>
+        <a class="nav-link" href="./calendar.html">发售日历</a>
+        <a class="nav-link" href="./drop.html">活动</a>
+        <a class="nav-link nav-cart" href="./cart.html">购物车<span class="cart-badge" data-cart-count hidden>0</span></a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" type="button" aria-label="消息">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        </button>
+        <a class="avatar" href="./profile.html">阿</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="page-head">
+      <div class="breadcrumb"><a href="./index.html">首页</a><span>/</span><span>商城</span></div>
+      <h1 class="page-title">商城</h1>
+      <p class="page-desc">按分类与热度逛遍限量潮玩，支持加入购物车后一起结算。</p>
+    </div>
+
+    <div class="mall-hero">
+      <div class="mall-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="mallSearch" type="search" placeholder="搜索潮玩 / 品牌 / 系列" autocomplete="off" />
+      </div>
+    </div>
+
+    <section class="mall-categories" aria-label="商城分类">
+      <button class="mall-cat" type="button" data-filter="潮玩盲盒"><img src="../../popdrop-web/public/assets/icon-blindbox.jpg" alt="潮玩盲盒" /><span>潮玩盲盒</span></button>
+      <button class="mall-cat" type="button" data-filter="中国积木"><img src="../../popdrop-web/public/assets/icon-blocks.jpg" alt="中国积木" /><span>中国积木</span></button>
+      <button class="mall-cat" type="button" data-filter="IP 产品"><img src="../../popdrop-web/public/assets/icon-card.jpg" alt="IP 产品" /><span>IP 产品</span></button>
+      <button class="mall-cat" type="button" data-filter="潮流玩具"><img src="../../popdrop-web/public/assets/icon-arttoy.jpg" alt="潮流玩具" /><span>潮流玩具</span></button>
+      <button class="mall-cat" type="button" data-filter="毛绒玩具"><img src="../../popdrop-web/public/assets/icon-plush.jpg" alt="毛绒玩具" /><span>毛绒玩具</span></button>
+      <button class="mall-cat" type="button" data-filter="手办"><img src="../../popdrop-web/public/assets/icon-figure.jpg" alt="手办" /><span>手办</span></button>
+      <button class="mall-cat" type="button" data-filter="周边"><img src="../../popdrop-web/public/assets/icon-accessory.jpg" alt="周边" /><span>周边</span></button>
+      <button class="mall-cat" type="button" data-filter="高达"><img src="../../popdrop-web/public/assets/icon-model.jpg" alt="高达" /><span>高达</span></button>
+    </section>
+
+    <div class="mall-layout">
+      <aside class="mall-sidebar" aria-label="商城分类导航">
+        <div class="mall-side-item is-active" data-filter="人气热销">人气热销</div>
+        <div class="mall-side-item" data-filter="新品">新品热鉴</div>
+        <div class="mall-side-item" data-filter="手办盲盒">手办盲盒</div>
+        <div class="mall-side-item" data-filter="影视 IP 盲盒">影视 IP 盲盒</div>
+        <div class="mall-side-item" data-filter="迷你萌粒">迷你萌粒</div>
+        <div class="mall-side-item" data-filter="动漫盲盒">动漫盲盒</div>
+        <div class="mall-side-item" data-filter="大娃人偶">大娃人偶</div>
+      </aside>
+
+      <div class="mall-content">
+        <div class="mall-pills" aria-label="商城分类">
+          <button class="mall-pill is-active" type="button" data-filter="人气热销">人气热销</button>
+          <button class="mall-pill" type="button" data-filter="新品">新品热鉴</button>
+          <button class="mall-pill" type="button" data-filter="手办盲盒">手办盲盒</button>
+          <button class="mall-pill" type="button" data-filter="影视 IP 盲盒">影视 IP 盲盒</button>
+          <button class="mall-pill" type="button" data-filter="迷你萌粒">迷你萌粒</button>
+          <button class="mall-pill" type="button" data-filter="动漫盲盒">动漫盲盒</button>
+          <button class="mall-pill" type="button" data-filter="大娃人偶">大娃人偶</button>
+        </div>
+
+        <div class="mall-toolbar">
+          <div class="mall-sort">
+            <button class="sort-btn is-active" type="button" data-sort="default">综合</button>
+            <button class="sort-btn" type="button" data-sort="sales">销量</button>
+            <button class="sort-btn" type="button" data-sort="price">价格 <span class="sort-arrow" id="priceArrow">↕</span></button>
+          </div>
+          <span class="mall-count" id="mallCount">共 16 件</span>
+        </div>
+
+        <div class="product-grid" id="mallGrid">
+          <a class="product-card" href="./product.html" data-order="1" data-sales="4286" data-price="399" data-name="奶油熊 · 黄帽兜限定款" data-brand="POPLAB" data-tags="手办盲盒 潮玩盲盒 手办 人气热销 限量">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-01.jpg" alt="奶油熊黄帽兜限定款" />
+              <span class="product-sticker">限量</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">POPLAB</p>
+              <h3 class="product-name">奶油熊 · 黄帽兜限定款</h3>
+              <div class="product-price">
+                <span class="price-now">¥399</span>
+                <span class="price-old">¥499</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5001-YH-STD" data-product-id="2001" data-name="奶油熊 · 黄帽兜限定款" data-spec="黄帽兜 / 标准 21cm" data-price="399" data-image="../../popdrop-web/public/assets/product-01.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="2" data-sales="3510" data-price="459" data-name="宇航小鹿 · 薄荷舱" data-brand="NOVA TOY" data-tags="影视 IP 盲盒 潮玩盲盒 IP 产品 动漫盲盒 人气热销 新品">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-02.jpg" alt="宇航小鹿薄荷舱" />
+              <span class="product-sticker accent">新品</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">NOVA TOY</p>
+              <h3 class="product-name">宇航小鹿 · 薄荷舱</h3>
+              <div class="product-price">
+                <span class="price-now">¥459</span>
+                <span class="price-old">¥559</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5002-MINT-STD" data-product-id="2002" data-name="宇航小鹿 · 薄荷舱" data-spec="薄荷绿 / 标准 21cm" data-price="459" data-image="../../popdrop-web/public/assets/product-02.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="3" data-sales="2980" data-price="289" data-name="云朵精灵 · 晚安款" data-brand="MOMO STUDIO" data-tags="大娃人偶 毛绒玩具 潮玩盲盒 人气热销 余量">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-03.jpg" alt="云朵精灵晚安款" />
+              <span class="product-sticker">余量</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">MOMO STUDIO</p>
+              <h3 class="product-name">云朵精灵 · 晚安款</h3>
+              <div class="product-price">
+                <span class="price-now">¥289</span>
+                <span class="price-old">¥359</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5003-WA-STD" data-product-id="2003" data-name="云朵精灵 · 晚安款" data-spec="晚安款 / 标准 21cm" data-price="289" data-image="../../popdrop-web/public/assets/product-03.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="4" data-sales="2840" data-price="529" data-name="机械小狗 · 初代" data-brand="ROBO LAB" data-tags="手办盲盒 潮流玩具 潮玩盲盒 高达 人气热销 限量">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-04.jpg" alt="机械小狗初代" />
+              <span class="product-sticker">限量</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">ROBO LAB</p>
+              <h3 class="product-name">机械小狗 · 初代</h3>
+              <div class="product-price">
+                <span class="price-now">¥529</span>
+                <span class="price-old">¥629</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5004-YEL-STD" data-product-id="2004" data-name="机械小狗 · 初代" data-spec="初代黄 / 标准 18cm" data-price="529" data-image="../../popdrop-web/public/assets/product-04.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="5" data-sales="2600" data-price="699" data-name="星屿漫游 · 隐藏款" data-brand="POPLAB" data-tags="影视 IP 盲盒 IP 产品 手办盲盒 潮玩盲盒 人气热销 限量">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-06.jpg" alt="星屿漫游隐藏款" />
+              <span class="product-sticker">限量</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">POPLAB</p>
+              <h3 class="product-name">星屿漫游 · 隐藏款</h3>
+              <div class="product-price">
+                <span class="price-now">¥699</span>
+                <span class="price-old">¥799</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5005-HID-STD" data-product-id="2005" data-name="星屿漫游 · 隐藏款" data-spec="隐藏款 / 标准 21cm" data-price="699" data-image="../../popdrop-web/public/assets/product-06.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="6" data-sales="5200" data-price="59" data-name="迷你萌粒盲盒" data-brand="MOMO STUDIO" data-tags="迷你萌粒 潮玩盲盒 周边 人气热销 新品">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-05.jpg" alt="迷你萌粒盲盒" />
+              <span class="product-sticker accent">新品</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">MOMO STUDIO</p>
+              <h3 class="product-name">迷你萌粒盲盒</h3>
+              <div class="product-price">
+                <span class="price-now">¥59</span>
+                <span class="price-old">¥79</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5006-01" data-product-id="2006" data-name="迷你萌粒盲盒" data-spec="随机款 / 迷你 6cm" data-price="59" data-image="../../popdrop-web/public/assets/product-05.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="7" data-sales="3100" data-price="129" data-name="中国积木小馆" data-brand="BLOCK LAB" data-tags="中国积木 手办盲盒 潮玩盲盒 人气热销 新品">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/icon-blocks.jpg" alt="中国积木小馆" />
+              <span class="product-sticker accent">新品</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">BLOCK LAB</p>
+              <h3 class="product-name">中国积木小馆</h3>
+              <div class="product-price">
+                <span class="price-now">¥129</span>
+                <span class="price-old">¥169</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5007-01" data-product-id="2007" data-name="中国积木小馆" data-spec="标准套装" data-price="129" data-image="../../popdrop-web/public/assets/icon-blocks.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="8" data-sales="2400" data-price="89" data-name="毛绒玩具云朵包" data-brand="MOMO STUDIO" data-tags="迷你萌粒 毛绒玩具 周边 潮玩盲盒 人气热销 余量">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-03.jpg" alt="毛绒玩具云朵包" />
+              <span class="product-sticker">余量</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">MOMO STUDIO</p>
+              <h3 class="product-name">毛绒玩具云朵包</h3>
+              <div class="product-price">
+                <span class="price-now">¥89</span>
+                <span class="price-old">¥119</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5008-01" data-product-id="2008" data-name="毛绒玩具云朵包" data-spec="奶白 / 均码" data-price="89" data-image="../../popdrop-web/public/assets/product-03.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="9" data-sales="2200" data-price="499" data-name="星屿漫游 · 限定手办" data-brand="POPLAB" data-tags="手办盲盒 手办 潮玩盲盒 高达 人气热销 限量">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-02.jpg" alt="星屿漫游限定手办" />
+              <span class="product-sticker">限量</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">POPLAB</p>
+              <h3 class="product-name">星屿漫游 · 限定手办</h3>
+              <div class="product-price">
+                <span class="price-now">¥499</span>
+                <span class="price-old">¥599</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5009-01" data-product-id="2009" data-name="星屿漫游 · 限定手办" data-spec="限定配色 / 标准 21cm" data-price="499" data-image="../../popdrop-web/public/assets/product-02.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="10" data-sales="4100" data-price="69" data-name="动漫盲盒 · 第 3 弹" data-brand="ANIME LAB" data-tags="动漫盲盒 潮玩盲盒 IP 产品 人气热销 新品">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-05.jpg" alt="动漫盲盒第3弹" />
+              <span class="product-sticker accent">新品</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">ANIME LAB</p>
+              <h3 class="product-name">动漫盲盒 · 第 3 弹</h3>
+              <div class="product-price">
+                <span class="price-now">¥69</span>
+                <span class="price-old">¥89</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5010-01" data-product-id="2010" data-name="动漫盲盒 · 第 3 弹" data-spec="随机款 / 迷你 7cm" data-price="69" data-image="../../popdrop-web/public/assets/product-05.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="11" data-sales="1900" data-price="79" data-name="动漫盲盒 · 经典款" data-brand="ANIME LAB" data-tags="动漫盲盒 潮玩盲盒 IP 产品 人气热销 余量">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-06.jpg" alt="动漫盲盒经典款" />
+              <span class="product-sticker">余量</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">ANIME LAB</p>
+              <h3 class="product-name">动漫盲盒 · 经典款</h3>
+              <div class="product-price">
+                <span class="price-now">¥79</span>
+                <span class="price-old">¥99</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5011-01" data-product-id="2011" data-name="动漫盲盒 · 经典款" data-spec="随机款 / 迷你 7cm" data-price="79" data-image="../../popdrop-web/public/assets/product-06.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="12" data-sales="1200" data-price="899" data-name="大娃人偶 · 星夜款" data-brand="MOMO STUDIO" data-tags="大娃人偶 手办 潮玩盲盒 人气热销 限量">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-03.jpg" alt="大娃人偶星夜款" />
+              <span class="product-sticker">限量</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">MOMO STUDIO</p>
+              <h3 class="product-name">大娃人偶 · 星夜款</h3>
+              <div class="product-price">
+                <span class="price-now">¥899</span>
+                <span class="price-old">¥999</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5012-01" data-product-id="2012" data-name="大娃人偶 · 星夜款" data-spec="星夜蓝 / 32cm" data-price="899" data-image="../../popdrop-web/public/assets/product-03.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="13" data-sales="2800" data-price="359" data-name="奶油熊 · 奶油白" data-brand="POPLAB" data-tags="手办盲盒 潮玩盲盒 手办 人气热销 新品">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-01.jpg" alt="奶油熊奶油白" />
+              <span class="product-sticker accent">新品</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">POPLAB</p>
+              <h3 class="product-name">奶油熊 · 奶油白</h3>
+              <div class="product-price">
+                <span class="price-now">¥359</span>
+                <span class="price-old">¥429</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5013-01" data-product-id="2013" data-name="奶油熊 · 奶油白" data-spec="奶油白 / 标准 21cm" data-price="359" data-image="../../popdrop-web/public/assets/product-01.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="14" data-sales="2100" data-price="489" data-name="宇航小鹿 · 星夜舱" data-brand="NOVA TOY" data-tags="影视 IP 盲盒 动漫盲盒 IP 产品 潮玩盲盒 人气热销 限量">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-02.jpg" alt="宇航小鹿星夜舱" />
+              <span class="product-sticker">限量</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">NOVA TOY</p>
+              <h3 class="product-name">宇航小鹿 · 星夜舱</h3>
+              <div class="product-price">
+                <span class="price-now">¥489</span>
+                <span class="price-old">¥589</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5014-01" data-product-id="2014" data-name="宇航小鹿 · 星夜舱" data-spec="星夜蓝 / 标准 21cm" data-price="489" data-image="../../popdrop-web/public/assets/product-02.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="15" data-sales="1700" data-price="269" data-name="云朵精灵 · 午睡款" data-brand="MOMO STUDIO" data-tags="大娃人偶 毛绒玩具 潮玩盲盒 人气热销 余量">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-03.jpg" alt="云朵精灵午睡款" />
+              <span class="product-sticker">余量</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">MOMO STUDIO</p>
+              <h3 class="product-name">云朵精灵 · 午睡款</h3>
+              <div class="product-price">
+                <span class="price-now">¥269</span>
+                <span class="price-old">¥339</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5015-01" data-product-id="2015" data-name="云朵精灵 · 午睡款" data-spec="午睡款 / 标准 21cm" data-price="269" data-image="../../popdrop-web/public/assets/product-03.jpg">+</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="product-card" href="./product.html" data-order="16" data-sales="3300" data-price="199" data-name="机械小狗 · 迷你版" data-brand="ROBO LAB" data-tags="迷你萌粒 潮流玩具 潮玩盲盒 人气热销 新品">
+            <div class="product-media">
+              <img src="../../popdrop-web/public/assets/product-04.jpg" alt="机械小狗迷你版" />
+              <span class="product-sticker accent">新品</span>
+            </div>
+            <div class="product-info">
+              <p class="product-brand">ROBO LAB</p>
+              <h3 class="product-name">机械小狗 · 迷你版</h3>
+              <div class="product-price">
+                <span class="price-now">¥199</span>
+                <span class="price-old">¥259</span>
+                <span class="product-add" role="button" tabindex="0" data-add-to-cart data-sku-id="5016-01" data-product-id="2016" data-name="机械小狗 · 迷你版" data-spec="迷你黄 / 9cm" data-price="199" data-image="../../popdrop-web/public/assets/product-04.jpg">+</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>PopDrop · 个人学习实践项目 · 页面为静态高保真原型</span>
+    <span>素材为 AI 生成占位图，上线前替换</span>
+  </footer>
+
+  <nav class="bottom-tab">
+    <a class="tab-item" href="./index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg>
+      <span>首页</span>
+    </a>
+    <a class="tab-item is-active" href="./mall.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>商城</span>
+    </a>
+    <a class="tab-item" href="./calendar.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+      <span>发售日历</span>
+    </a>
+    <a class="tab-item" href="./drop.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+      <span>活动</span>
+    </a>
+    <a class="tab-item tab-cart" href="./cart.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H6"/></svg>
+      <span>购物车</span>
+      <em class="tab-badge" data-cart-count hidden>0</em>
+    </a>
+  </nav>
+
+  <script src="./scripts/cart.js"></script>
+  <script>
+    const grid = document.getElementById("mallGrid");
+    const cards = Array.from(grid.querySelectorAll(".product-card"));
+    const countEl = document.getElementById("mallCount");
+    const searchInput = document.getElementById("mallSearch");
+    const sortButtons = document.querySelectorAll(".sort-btn");
+    const priceArrow = document.getElementById("priceArrow");
+    const filterEls = document.querySelectorAll("[data-filter]");
+    let activeFilter = "人气热销";
+    let keyword = "";
+    let sortMode = "default";
+    let priceAsc = true;
+
+    function apply() {
+      cards.forEach((card) => {
+        const tags = card.dataset.tags || "";
+        const text = `${card.dataset.name} ${card.dataset.brand}`.toLowerCase();
+        const matchFilter = activeFilter === "人气热销" || tags.includes(activeFilter);
+        const matchKeyword = !keyword || text.includes(keyword);
+        card.hidden = !(matchFilter && matchKeyword);
+      });
+
+      const visible = cards.filter((card) => !card.hidden).length;
+      countEl.textContent = `共 ${visible} 件`;
+
+      let sorted = [...cards];
+      if (sortMode === "default") {
+        sorted.sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
+      } else if (sortMode === "sales") {
+        sorted.sort((a, b) => Number(b.dataset.sales) - Number(a.dataset.sales));
+      } else if (sortMode === "price") {
+        sorted.sort((a, b) => priceAsc
+          ? Number(a.dataset.price) - Number(b.dataset.price)
+          : Number(b.dataset.price) - Number(a.dataset.price));
+      }
+      sorted.forEach((card) => grid.appendChild(card));
+    }
+
+    filterEls.forEach((el) => {
+      el.addEventListener("click", () => {
+        activeFilter = el.dataset.filter;
+        filterEls.forEach((item) => {
+          item.classList.toggle("is-active", item.dataset.filter === activeFilter);
+        });
+        apply();
+      });
+    });
+
+    searchInput.addEventListener("input", () => {
+      keyword = searchInput.value.trim().toLowerCase();
+      apply();
+    });
+
+    sortButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.sort;
+        if (mode === "price" && sortMode === "price") {
+          priceAsc = !priceAsc;
+        } else {
+          priceAsc = true;
+        }
+        sortMode = mode;
+        sortButtons.forEach((item) => item.classList.toggle("is-active", item === btn));
+        priceArrow.textContent = mode === "price" ? (priceAsc ? "↑" : "↓") : "↕";
+        apply();
+      });
+    });
+
+    apply();
+  </script>
+</body>
+</html>

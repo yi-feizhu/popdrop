@@ -86,24 +86,30 @@ popdrop/
 
 原型为静态 HTML，不进入生产代码：
 
-- [C 端原型入口](docs/prototype/index.html)
+- [C 端首页](docs/prototype/index.html)
+- [C 端商城](docs/prototype/mall.html)
+- [C 端购物车](docs/prototype/cart.html)
 - [C 端个人中心](docs/prototype/profile.html)
 - [C 端券包](docs/prototype/coupons.html)
 - [后台登录](docs/prototype/admin-login.html)
 - [后台数据概览](docs/prototype/admin-dashboard.html)
 - [后台发售管理](docs/prototype/admin-drop.html)
 
-| C 端首页 | 后台数据概览 |
-|---|---|
-| ![C 端首页](docs/screenshots/home.png) | ![后台数据概览](docs/screenshots/admin-dashboard.png) |
+| 首页（桌面） | 商城（桌面） | 购物车（桌面） |
+|---|---|---|
+| ![首页](docs/screenshots/home.png) | ![商城](docs/screenshots/mall-desktop.png) | ![购物车](docs/screenshots/cart-desktop.png) |
+
+| 首页（移动） | 商城（移动） | 购物车（移动） |
+|---|---|---|
+| ![首页移动](docs/screenshots/home-mobile.png) | ![商城移动](docs/screenshots/mall-mobile.png) | ![购物车移动](docs/screenshots/cart-mobile.png) |
 
 | 个人中心（桌面） | 个人中心（移动） |
 |---|---|
 | ![个人中心桌面](docs/screenshots/profile-desktop.png) | ![个人中心移动](docs/screenshots/profile-mobile.png) |
 
-| 后台登录 | 后台发售管理 |
-|---|---|
-| ![后台登录](docs/screenshots/admin-login.png) | ![后台发售管理](docs/screenshots/admin-drop.png) |
+| 后台登录 | 后台数据概览 | 后台发售管理 |
+|---|---|---|
+| ![后台登录](docs/screenshots/admin-login.png) | ![后台数据概览](docs/screenshots/admin-dashboard.png) | ![后台发售管理](docs/screenshots/admin-drop.png) |
 
 ## 文档
 
