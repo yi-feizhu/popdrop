@@ -7,16 +7,16 @@
 - 阅读《PopDrop 技术架构文档》全文，重点核对 3.3.1 版本兼容、第 4 章数据库、第 7 章核心链路、第 9 章前端与附录 A。
 - 输出一页 PRD：定位、角色、首发范围、核心链路、功能清单、业务规则、非功能指标、验收标准与里程碑。
 - 输出领域模型：ER 图、5 个 Schema 的表归属、唯一约束、状态机、跨服务同步/异步协作。
-- 修正原设计中的订单唯一索引问题：引入 `active_flag` 生成列，兼顾限购数量与取消后重新下单。
+- 修正原设计中的订单唯一索引问题：最终采用 `t_order.dedup_key` 唯一索引，取消/关闭置 NULL，订单明细落 `t_order_item`。
 - 本地初始化 Git 仓库，建立按天提交轨迹（GitHub 远程仓库按计划 D3 再建）。
 
 ### 遇到的问题
 
 1. 本机默认 `java` 为 JDK 21，项目要求 Java 17；已定位到 `C:\Program Files\Java\jdk-17.0.1`，后续 Maven 与 IDE 统一指向该 JDK。
 2. 中间件专用虚拟机尚未创建。计划单独新建一台 Linux VM，安装 Docker 后以 docker-compose 启动 MySQL、Redis、Nacos、RocketMQ。
-3. 架构文档中 `t_order` 的 `uk (user_id, event_id, sku_id, source)` 与「限购大于 1」「取消后再次下单」冲突，已改为 `active_flag` 参与唯一索引。
-4. 前端工程目录名存在两种说法（`popdrop-web/` 与 `frontend/`），待确认后统一。
-5. 文档提到对账差异表 `t_reconcile_diff`，但表清单未列出，暂记入待确认项。
+3. 架构文档中 `t_order` 的 `uk (user_id, event_id, sku_id, source)` 与「限购大于 1」「取消后再次下单」冲突，最终改为 `t_order.dedup_key`（早期 `active_flag` 方案已废弃）。
+4. 前端工程目录名存在两种说法（`popdrop-web/` 与 `frontend/`），已确认统一为 `popdrop-web/`。
+5. 文档提到对账差异表 `t_reconcile_diff`，已确认放 `popdrop_trade`，首版只做订单-支付两方对账。
 
 ### 明日计划（D2）
 
@@ -127,6 +127,36 @@
 - `docs/screenshots/home.png`、`home-mobile.png`
 - `docs/screenshots/mall-desktop.png`、`mall-mobile.png`
 - `docs/screenshots/cart-desktop.png`、`cart-mobile.png`
+
+## 2026-11-28 · D3 补充：订单/支付契约与中间件准备
+
+### 已确认
+
+- 订单来源字段统一为 `order_source`（API `orderSource`）：`NORMAL=0 / LOTTERY=1 / FLASH=2 / PRIORITY=3`，与券模板 `source` 区分。
+- 订单模型改为 `t_order` + `t_order_item`，支持购物车多 SKU；同一订单同一 SKU 由 `uk_order_sku` 防重。
+- 限量订单防重改为 `t_order.dedup_key` 唯一索引：抽签 `L:{userId}:{eventId}`，取消/关闭/退款置 NULL，不再使用 `(user_id, event_id, sku_id, source)`。
+- `delivery_type`：0 到店自提、1 快递；仅自提订单支付成功生成核销码。
+- 模拟支付统一走 `PaymentSuccessService.handlePaid`，Controller 不造码；先校验状态与 `expire_time`，按 `trade_no`/`order_no` 幂等，重复支付返回同一核销码。
+- 内部接口统一 `/internal/**` + `X-Internal-Token`；网关拒绝外部访问；token 从环境变量读取；`popdrop-framework` 增加 `InternalAuthFilter`。
+- LICENSE 使用 MIT，版权人 `yi-feizhu`。
+
+### 已完成
+
+- 本地仓库已关联 `origin git@github.com:yi-feizhu/popdrop.git`。
+- 新增 `deploy/docker-compose.yml`：MySQL 8.0.36、Redis 7.2.5、Nacos 2.3.2、RocketMQ 5.2.0。
+- 新增 `deploy/.env.example`、`deploy/rocketmq/broker.conf.template`、`deploy/sql/01-databases.sql`（5 个 Schema）。
+- 更新 `docs/api-contract.md`、`docs/domain-model.md`、`docs/PRD.md` 的订单/支付/内部接口约定。
+
+### 遇到的问题
+
+- 本机已安装 VMware Workstation 25（`D:\Linux`），但没有现成 VM；仅有 Ubuntu 24.04 Desktop ISO，没有 22.04 ISO。
+- Windows 10 Home、当前 shell 非管理员；VM 的系统安装方式需要确认：自动安装 22.04 Server，还是用现有 24.04 ISO 做 GUI 安装。
+
+### 下一步
+
+- 确认 VM 安装方式后创建 `popdrop-middleware`（4C / 8G / 40G，桥接），安装 Docker 与 compose。
+- 启动中间件并验证 MySQL、Redis、Nacos、RocketMQ 连通。
+- 补齐 5 个 Schema 的完整表结构与索引。
 
 ### 环境备忘
 

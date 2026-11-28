@@ -120,7 +120,9 @@
 
 ## 2. 枚举
 
-### 2.1 订单来源 `source`
+### 2.1 订单来源 `order_source`
+
+API 字段名为 `orderSource`，数据库列为 `order_source`，与券模板的 `source` 区分。
 
 | API 值 | DB 值 | 说明 |
 |---|---|---|
@@ -159,7 +161,7 @@
 
 | 枚举 | 值 |
 |---|---|
-| `deliveryType` | 1 快递、2 到店自提 |
+| `deliveryType` | 0 到店自提、1 快递 |
 | `redemptionStatus` | 0 未核销、1 已核销、2 已作废 |
 
 ## 3. C 端接口
@@ -431,8 +433,9 @@
 ```json
 {
   "eventId": 1001,
-  "skuId": 5001,
-  "quantity": 1,
+  "items": [
+    { "skuId": 5001, "quantity": 1 }
+  ],
   "userCouponId": 9001
 }
 ```
@@ -445,6 +448,9 @@
   "discountAmount": "50.00",
   "payAmount": "349.00",
   "couponSupported": true,
+  "items": [
+    { "skuId": 5001, "unitPrice": "399.00", "quantity": 1, "itemAmount": "399.00" }
+  ],
   "selectedCoupon": {
     "userCouponId": 9001,
     "name": "满 300 减 50",
@@ -467,12 +473,14 @@
 ```json
 {
   "eventId": 1001,
-  "skuId": 5001,
-  "quantity": 1,
+  "items": [
+    { "skuId": 5001, "quantity": 1 },
+    { "skuId": 5002, "quantity": 1 }
+  ],
   "userCouponId": 9001,
   "addressId": 7001,
-  "deliveryType": 1,
-  "source": "FLASH",
+  "deliveryType": 0,
+  "orderSource": "FLASH",
   "requestId": "0b7e6f5d-4c3a-4b2a-8f1e-9d0c1b2a3f4e"
 }
 ```
@@ -482,36 +490,53 @@
 ```json
 {
   "orderNo": "PD202612010001",
-  "originAmount": "399.00",
+  "originAmount": "858.00",
   "discountAmount": "50.00",
-  "payAmount": "349.00",
+  "payAmount": "808.00",
   "status": 0,
+  "deliveryType": 0,
+  "items": [
+    { "skuId": 5001, "skuName": "黄帽兜 / 标准 21cm", "quantity": 1, "itemAmount": "399.00" },
+    { "skuId": 5002, "skuName": "薄荷绿 / 标准 21cm", "quantity": 1, "itemAmount": "459.00" }
+  ],
   "expireTime": "2026-12-01T21:45:00+08:00"
 }
 ```
 
 规则：
 
-- `source=LOTTERY` 必须有中签记录，且场次 `couponSupported=false` 时不可用折扣券。
-- `source=PRIORITY` 必须持有有效优先购资格券。
-- `source=FLASH` 必须处于开售窗口。
-- 同一用户同一场次同一 SKU 同一来源同时只能存在一笔有效订单。
+- `orderSource=LOTTERY` 必须有中签记录，且场次 `couponSupported=false` 时不可用折扣券。
+- `orderSource=PRIORITY` 必须持有有效优先购资格券。
+- `orderSource=FLASH` 必须处于开售窗口。
+- `deliveryType=0` 到店自提，支付成功生成核销码；`deliveryType=1` 快递，不生成核销码。
+- 订单主表 `t_order` + 明细 `t_order_item`，支持购物车多 SKU；`t_order_item` 的 `uk_order_sku (order_no, sku_id)` 防重复行。
+- 服务端生成 `t_order.dedup_key`：抽签订单为 `L:{userId}:{eventId}`，抢购/优先购可按需使用 `F:` / `P:` 前缀；`uk_dedup_key` 唯一索引兜底。
+- 取消、关闭、退款时把 `dedup_key` 置 NULL，允许用户再次下单。
 
 #### POST `/api/order/{orderNo}/pay`
 
-需要登录。模拟支付，无需请求体。
+需要登录。模拟支付，无需请求体。Controller 只调用统一的 `PaymentSuccessService.handlePaid(orderNo, tradeNo, payTime)`，不直接生成核销码。
 
 响应：
 
 ```json
 {
   "orderNo": "PD202612010001",
-  "payAmount": "349.00",
+  "payAmount": "808.00",
   "payTime": "2026-12-01T21:31:00+08:00",
   "status": 1,
+  "deliveryType": 0,
   "redemptionCode": "RD8F2C7A1B9E4D"
 }
 ```
+
+支付成功规则：
+
+1. 先校验订单存在、`status=0`（待支付）、`expire_time > now()`；已支付订单按幂等直接返回历史结果。
+2. 以 `t_payment_record.uk_trade_no`、`uk_order_no` 保证回调幂等；重复支付返回同一核销码，不重复生成。
+3. 只有 `delivery_type=0`（到店自提）生成核销码；`delivery_type=1`（快递）返回 `redemptionCode: null`，不写 `t_redemption_code`。
+4. 核销码生成以 `t_redemption_code.uk_order_no`、`uk_code` 双唯一索引兜底。
+5. 支付成功后发送 `popdrop-order-paid` 消息，核销券、更新订单、写支付流水。
 
 #### POST `/api/order/{orderNo}/cancel`
 
@@ -775,7 +800,13 @@ SKU 关键字段：`skuCode`、`skuName`、`specJson`、`price`、`status`。
 
 ## 5. 内部接口
 
-内部接口仅供服务间调用，不经网关暴露，请求头携带 `X-Internal-Token`（来自环境变量）。
+内部接口仅供服务间调用，不经网关暴露：
+
+- 网关显式拒绝外部访问 `/internal/**`，返回 403。
+- 请求头携带 `X-Internal-Token`，值从环境变量 `POPDROP_INTERNAL_TOKEN` 读取。
+- 内部接口不接收用户 JWT，只认内部 token。
+- `popdrop-framework` 提供 `InternalAuthFilter` 统一校验；缺失或错误 token 返回 403。
+- 服务间通过 Nacos 服务名直连，不经过网关。
 
 | 方法 | 路径 | 调用方 | 说明 |
 |---|---|---|---|
@@ -820,9 +851,9 @@ SKU 关键字段：`skuCode`、`skuName`、`specJson`、`price`、`status`。
 
 | Topic | 生产方 | 消费方 | payload 关键字段 |
 |---|---|---|---|
-| `popdrop-order-create` | trade | trade | `requestId`、`userId`、`eventId`、`skuId`、`quantity`、`source` |
-| `popdrop-order-close` | trade | trade | `orderNo`、`userId`、`eventId`、`skuId`、`quantity`、`source` |
-| `popdrop-order-paid` | trade | trade / marketing | `orderNo`、`userId`、`eventId`、`skuId`、`userCouponId`、`payAmount`、`payTime` |
+| `popdrop-order-create` | trade | trade | `requestId`、`userId`、`eventId`、`items`、`orderSource` |
+| `popdrop-order-close` | trade | trade | `orderNo`、`userId`、`eventId`、`items`、`orderSource` |
+| `popdrop-order-paid` | trade | trade / marketing | `orderNo`、`userId`、`eventId`、`items`、`deliveryType`、`userCouponId`、`payAmount`、`payTime` |
 | `popdrop-lottery-draw` | admin / 定时任务 | trade | `eventId`、`drawSeed` |
 | `popdrop-lottery-result` | trade | marketing | `eventId`、`userId`、`entryNo`、`result`、`payDeadline` |
 | `popdrop-coupon-distribute` | admin / marketing | marketing | `taskId`、`templateId`、`userIds` |
@@ -846,7 +877,8 @@ SKU 关键字段：`skuCode`、`skuName`、`specJson`、`price`、`status`。
 ## 8. v1 约定与后续变更
 
 1. 抢购接口返回 HTTP 200 + `status=QUEUED`，前端轮询结果接口；不使用 202，便于前端统一处理。
-2. 模拟支付由 trade 内部完成，不接真实支付渠道；支付回调幂等由 `t_payment_record.uk_trade_no` 保证。
+2. 模拟支付统一走 `PaymentSuccessService.handlePaid`，Controller 不生成核销码；先校验 `status=0` 与 `expire_time > now()`，按 `trade_no` / `order_no` 幂等，重复支付返回同一核销码；只有 `delivery_type=0` 的自提订单生成核销码。
 3. 核销码二维码内容为 `popdrop://redeem?code=...`，后台扫码后调用核销接口。
-4. 新增字段保持向后兼容；删除字段或修改语义时升级到 `/api/v2`。
-5. 首版不做三方完整对账；trade 内部每日 02:00 比对 `t_order` 与 `t_payment_record`，差异写 `popdrop_trade.t_reconcile_diff`，唯一键 `(biz_type, biz_no)`。
+4. 订单来源 API 字段为 `orderSource`，DB 列为 `order_source`；订单使用 `t_order` + `t_order_item` 支持多 SKU；限量订单防重使用 `t_order.dedup_key`，取消/关闭后置 NULL。
+5. 新增字段保持向后兼容；删除字段或修改语义时升级到 `/api/v2`。
+6. 首版不做三方完整对账；trade 内部每日 02:00 比对 `t_order` 与 `t_payment_record`，差异写 `popdrop_trade.t_reconcile_diff`，唯一键 `(biz_type, biz_no)`。

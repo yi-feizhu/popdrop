@@ -55,8 +55,8 @@ erDiagram
 | `t_drop_event` | `idx_status_sale_start`、`idx_product_id` | 支撑发售日历 |
 | `t_drop_event_sku` | `uk_event_sku` | 场次 × SKU 唯一 |
 | `t_lottery_entry` | `uk_event_user`、`idx_event_status` | 防重复报名，支撑开奖扫描 |
-| `t_order` | `pk_order_no`、`uk_user_event_sku_source_active`、`idx_user_create`、`idx_status_expire` | 防重复下单，支撑我的订单与关单扫描 |
-| `t_order_item` | `idx_order_no` | 订单明细 |
+| `t_order` | `pk_order_no`、`uk_dedup_key`、`idx_user_create`、`idx_status_expire` | 订单主表，`dedup_key` 防重复下单，支撑我的订单与关单扫描 |
+| `t_order_item` | `uk_order_sku`、`idx_order_no` | 订单明细，支持购物车多 SKU，一单多行 |
 | `t_payment_record` | `uk_trade_no`、`uk_order_no` | 支付回调幂等 |
 | `t_redemption_code` | `uk_order_no`、`uk_code` | 一单一码，防重复核销 |
 | `t_coupon_template` | `uk_template_code`、`idx_status_time` | 券模板 |
@@ -68,27 +68,43 @@ erDiagram
 | `t_admin_user` | `uk_username` | 运营账号 |
 | `t_operation_log` | `idx_admin_create`、`idx_biz_id` | 操作日志 |
 
-### 3.1 订单唯一索引的落地方式
+### 3.1 订单防重与多 SKU 明细
 
-原设计 `uk (user_id, event_id, sku_id, source)` 会带来两个问题：限购大于 1 时无法拆单；订单取消后用户无法再次下单。
+订单来源字段统一命名为 `order_source`，与券模板的 `source` 区分；取值 `NORMAL`、`LOTTERY`、`FLASH`、`PRIORITY`。
 
-落地为：
+`t_order` 不再直接保存 `sku_id`，商品明细落 `t_order_item`，支持购物车一次提交多个 SKU。
+
+限量订单防重使用 `t_order.dedup_key` 唯一索引，不再使用 `(user_id, event_id, sku_id, source)`：
 
 ```sql
-active_flag tinyint GENERATED ALWAYS AS (
-  CASE WHEN status IN (0, 1, 4) THEN 1 ELSE NULL END
-) STORED,
-UNIQUE KEY uk_user_event_sku_source_active
-  (user_id, event_id, sku_id, source, active_flag)
+order_source varchar(16) NOT NULL,
+dedup_key varchar(64) NULL,
+UNIQUE KEY uk_dedup_key (dedup_key)
 ```
 
-- 同一用户同一场次同一 SKU 同一来源，最多存在一笔有效订单（待支付/已支付/已完成）。
-- 已取消、已退款的订单 `active_flag` 为 NULL，MySQL 唯一索引允许多个 NULL，用户可以再次下单。
-- 限购数量通过订单 `quantity` 表达，不靠多笔订单。
+- 抽签订单：`dedup_key = L:{userId}:{eventId}`。
+- 抢购 / 优先购可按需使用 `F:{userId}:{eventId}`、`P:{userId}:{eventId}`。
+- 取消、关闭、退款时把 `dedup_key` 置 NULL；MySQL 唯一索引允许多个 NULL，用户可以再次下单。
+- 同一订单的多个 SKU 落 `t_order_item`，`uk_order_sku (order_no, sku_id)` 防同一 SKU 重复行。
+- 限购数量通过 `t_order_item.quantity` 表达，不靠多笔订单。
 
 ### 3.2 订单地址快照
 
 `t_order` 增加 `delivery_type`、`receiver_name`、`receiver_phone`、`receiver_region`、`receiver_detail`。下单时从 user 服务取地址并快照，后续订单列表不跨库查询。
+
+`delivery_type`：`0` 到店自提、`1` 快递。只有 `delivery_type=0` 的自提订单在支付成功后生成核销码；快递订单不生成核销码。
+
+### 3.3 支付成功与核销码
+
+支付成功统一走 `PaymentSuccessService.handlePaid(orderNo, tradeNo, payTime)`，Controller 只调用服务，不直接造核销码。
+
+处理顺序：
+
+1. 校验订单存在、状态为待支付、`expire_time > now()`；已支付直接按幂等返回。
+2. 以 `t_payment_record.uk_trade_no`、`uk_order_no` 保证支付回调幂等；重复支付返回同一支付结果与同一核销码。
+3. 更新订单状态为已支付，发送 `popdrop-order-paid` 消息，核销券。
+4. 仅自提订单生成核销码，`t_redemption_code.uk_order_no` 与 `uk_code` 双重兜底；快递订单核销码为 NULL。
+5. 订单取消/关闭时释放 `dedup_key`、回滚库存、释放券。
 
 ## 4. 状态机
 
@@ -192,9 +208,10 @@ UNIQUE KEY uk_user_event_sku_source_active
 6. **订单快照**：券信息、优惠金额、地址在下单时快照，避免跨服务回查与历史数据漂移。
 7. **缓存与数据库最终一致**：先更新库再删缓存；券模板用 Hash + Lua 合并 HMSET/EXPIREAT 回填，TTL 单位统一用秒。
 
-## 7. 待确认项
+## 7. 已确认项
 
-1. `t_reconcile_diff` 对账差异表放在 `popdrop_settlement` 还是单独 Schema。
-2. 前端工程目录名：架构文档为 `popdrop-web/`，本轮沟通中提到 `frontend/public/assets/`，需统一。
-3. 抽签中签订单是否允许使用优惠券（PRD 暂定允许）。
-4. 取消/超时后是否允许再次下单（本模型暂定允许，采用 `active_flag` 方案）。
+1. 对账差异表放 `popdrop_trade`，首版只做订单-支付两方对账，完整三方对账放 v1.1。
+2. 前端工程目录统一为 `popdrop-web/`。
+3. 抽签中签订单默认不可用折扣券，由场次 `coupon_supported` 控制。
+4. 取消/超时后允许再次下单，`t_order.dedup_key` 置 NULL。
+5. 订单来源字段为 `order_source`，订单使用 `t_order` + `t_order_item` 支持多 SKU。

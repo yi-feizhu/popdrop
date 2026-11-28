@@ -1,0 +1,140 @@
+name: popdrop-middleware
+
+# 使用方法：
+#   1. cp .env.example .env，按 VM 实际网络修改 BROKER_IP 与密码
+#   2. docker compose up -d
+#   3. docker compose ps 确认四个中间件均为 healthy / running
+#
+# 该 compose 只跑中间件；6 个 Java 服务开发期运行在 Windows 宿主机。
+
+services:
+  mysql:
+    image: mysql:8.0.36
+    container_name: popdrop-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+08:00
+      - --max_connections=500
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - popdrop-net
+
+  redis:
+    image: redis:7.2.5-alpine
+    container_name: popdrop-redis
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - ${REDIS_PASSWORD}
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - popdrop-net
+
+  nacos:
+    image: nacos/nacos-server:v2.3.2
+    container_name: popdrop-nacos
+    restart: unless-stopped
+    environment:
+      MODE: standalone
+      PREFER_HOST_MODE: hostname
+      NACOS_AUTH_ENABLE: "false"
+      JVM_XMS: 512m
+      JVM_XMX: 512m
+      JVM_XMN: 256m
+      TZ: Asia/Shanghai
+    ports:
+      - "${NACOS_PORT:-8848}:8848"
+      - "9848:9848"
+      - "9849:9849"
+    volumes:
+      - nacos-data:/home/nacos/data
+      - nacos-logs:/home/nacos/logs
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8848/nacos/v1/console/health/readiness || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+    networks:
+      - popdrop-net
+
+  rocketmq-namesrv:
+    image: apache/rocketmq:5.2.0
+    container_name: popdrop-rocketmq-namesrv
+    restart: unless-stopped
+    command: sh mqnamesrv
+    environment:
+      JAVA_OPT_EXT: "-Xms512m -Xmx512m -Xmn256m"
+      TZ: Asia/Shanghai
+    ports:
+      - "${ROCKETMQ_NAMESRV_PORT:-9876}:9876"
+    volumes:
+      - rocketmq-namesrv-logs:/home/rocketmq/logs
+    networks:
+      - popdrop-net
+
+  rocketmq-broker:
+    image: apache/rocketmq:5.2.0
+    container_name: popdrop-rocketmq-broker
+    restart: unless-stopped
+    depends_on:
+      - rocketmq-namesrv
+    command:
+      - sh
+      - -c
+      - |
+        sed "s/__BROKER_IP__/$${BROKER_IP}/g" /home/rocketmq/conf/broker.conf.template > /home/rocketmq/conf/broker.conf
+        sh mqbroker -n rocketmq-namesrv:9876 -c /home/rocketmq/conf/broker.conf
+    environment:
+      BROKER_IP: ${BROKER_IP}
+      JAVA_OPT_EXT: "-Xms1g -Xmx1g -Xmn512m"
+      TZ: Asia/Shanghai
+    ports:
+      - "10909:10909"
+      - "10911:10911"
+      - "10912:10912"
+    volumes:
+      - ./rocketmq/broker.conf.template:/home/rocketmq/conf/broker.conf.template:ro
+      - rocketmq-broker-store:/home/rocketmq/store
+      - rocketmq-broker-logs:/home/rocketmq/logs
+    networks:
+      - popdrop-net
+
+volumes:
+  mysql-data:
+  redis-data:
+  nacos-data:
+  nacos-logs:
+  rocketmq-namesrv-logs:
+  rocketmq-broker-store:
+  rocketmq-broker-logs:
+
+networks:
+  popdrop-net:
+    driver: bridge

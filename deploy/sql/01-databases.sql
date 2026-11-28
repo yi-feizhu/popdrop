@@ -1,0 +1,17 @@
+-- PopDrop 单实例多 Schema 初始化
+-- 表结构在后续 DDL 中补齐，本文件只负责创建 5 个业务 Schema。
+
+CREATE DATABASE IF NOT EXISTS popdrop_user
+  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
+CREATE DATABASE IF NOT EXISTS popdrop_trade
+  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
+CREATE DATABASE IF NOT EXISTS popdrop_marketing
+  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
+CREATE DATABASE IF NOT EXISTS popdrop_settlement
+  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
+CREATE DATABASE IF NOT EXISTS popdrop_admin
+  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
