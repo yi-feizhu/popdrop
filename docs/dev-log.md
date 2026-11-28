@@ -142,20 +142,22 @@
 
 ### 已完成
 
-- 本地仓库已关联 `origin git@github.com:yi-feizhu/popdrop.git`。
+- 本地仓库已关联 `origin git@github.com:yi-feizhu/popdrop.git`，`main` 已推送。
 - 新增 `deploy/docker-compose.yml`：MySQL 8.0.36、Redis 7.2.5、Nacos 2.3.2、RocketMQ 5.2.0。
 - 新增 `deploy/.env.example`、`deploy/rocketmq/broker.conf.template`、`deploy/sql/01-databases.sql`（5 个 Schema）。
 - 更新 `docs/api-contract.md`、`docs/domain-model.md`、`docs/PRD.md` 的订单/支付/内部接口约定。
+- 已创建 `D:\VMs\popdrop-middleware`（4C / 8G / 40G），用自动安装 ISO 完成 Ubuntu 22.04.5 安装，用户 `popdrop`，已注入 SSH 公钥。
+- VM 当前已关机，网络模式为 NAT，等待 VMware NAT Service 启动后继续。
 
 ### 遇到的问题
 
-- 本机已安装 VMware Workstation 25（`D:\Linux`），但没有现成 VM；仅有 Ubuntu 24.04 Desktop ISO，没有 22.04 ISO。
-- Windows 10 Home、当前 shell 非管理员；VM 的系统安装方式需要确认：自动安装 22.04 Server，还是用现有 24.04 ISO 做 GUI 安装。
+- 桥接 WLAN 无法获取 DHCP，`enp0s18` 无链路；已切换 VM 网络为 NAT。
+- Windows 10 Home、当前 shell 非管理员；`VMware NAT Service` 处于 Stopped，启动需要管理员权限，UAC 被取消。
 
 ### 下一步
 
-- 确认 VM 安装方式后创建 `popdrop-middleware`（4C / 8G / 40G，桥接），安装 Docker 与 compose。
-- 启动中间件并验证 MySQL、Redis、Nacos、RocketMQ 连通。
+- 以管理员身份启动 `VMware NAT Service`，启动 VM 并确认 DHCP 或配置固定 IP。
+- 安装 Docker 与 compose，启动 MySQL、Redis、Nacos、RocketMQ 并验证连通。
 - 补齐 5 个 Schema 的完整表结构与索引。
 
 ### 环境备忘
