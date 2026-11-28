@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>奶油熊 · 黄帽兜限定发售 · PopDrop</title>
+  <link rel="stylesheet" href="./styles/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">P</span>
+        <span class="brand-name">PopDrop</span>
+      </a>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>搜索限量款 / 品牌 / 系列</span>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-link" href="./index.html">首页</a>
+        <a class="nav-link" href="./calendar.html">发售日历</a>
+        <a class="nav-link" href="./index.html#hot">商城</a>
+        <a class="nav-link is-active" href="./drop.html">活动</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" type="button" aria-label="提醒">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        </button>
+        <a class="avatar" href="./coupons.html">阿</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="breadcrumb">
+      <a href="./index.html">首页</a><span>/</span><a href="./calendar.html">发售日历</a><span>/</span><span>奶油熊 · 黄帽兜限定发售</span>
+    </div>
+
+    <section class="drop-hero">
+      <div class="drop-hero-media">
+        <img src="../../popdrop-web/public/assets/product-01.jpg" alt="奶油熊黄帽兜限定款" />
+      </div>
+      <div class="drop-hero-info">
+        <p class="drop-kicker">MIXED DROP <span class="status-pill status-hot">报名中</span></p>
+        <h1>奶油熊 · 黄帽兜限定发售</h1>
+        <p>优先购 + 抽签 + 余量抢购混合场。优先购 19:30 开启，公开报名 20:00 开始，报名截止后异步摇号。</p>
+
+        <div class="tag-row" style="margin-top: 14px;">
+          <span class="tag">限量 300 体</span>
+          <span class="tag mint">每人限购 1 件</span>
+          <span class="tag lilac">抽签中签不可用折扣券</span>
+        </div>
+
+        <div class="countdown-big">
+          <span>距报名截止</span>
+          <strong data-countdown-hours="5"></strong>
+        </div>
+
+        <div class="stock-panel">
+          <div class="stock-top">
+            <span>剩余库存</span>
+            <strong>68 / 300</strong>
+          </div>
+          <div class="stock-bar"><div class="stock-fill"></div></div>
+          <div class="stock-meta">
+            <span>1,286 人已报名</span>
+            <span>中签率约 23%</span>
+          </div>
+        </div>
+
+        <div class="drop-actions">
+          <a class="btn btn-yellow" href="./confirm.html">报名抽签</a>
+          <a class="btn btn-ghost" href="./calendar.html">订阅提醒</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <article class="timeline">
+        <h3>发售时间轴</h3>
+        <div class="timeline-item">
+          <span class="timeline-time">19:30</span>
+          <span class="timeline-dot"></span>
+          <div class="timeline-text">
+            <strong>优先购开启</strong>
+            <span>持优先购资格券的会员可提前购买</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time">20:00</span>
+          <span class="timeline-dot"></span>
+          <div class="timeline-text">
+            <strong>公开报名</strong>
+            <span>所有实名用户可报名，每人限 1 次</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time">21:00</span>
+          <span class="timeline-dot"></span>
+          <div class="timeline-text">
+            <strong>报名截止并摇号</strong>
+            <span>异步摇号，结果站内信通知</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time">21:30</span>
+          <span class="timeline-dot"></span>
+          <div class="timeline-text">
+            <strong>余量抢购</strong>
+            <span>未售罄库存开放抢购，售完即止</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time">22:00</span>
+          <span class="timeline-dot"></span>
+          <div class="timeline-text">
+            <strong>中签支付截止</strong>
+            <span>超时未支付视为放弃，名额释放</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="rules-card">
+        <h3>发售规则</h3>
+        <details class="rules-item" open>
+          <summary>报名与限购</summary>
+          <p>每个账号每场限报名 1 次，每人限购 1 件。报名截止后不可取消报名，同一用户同一场次同一 SKU 只能存在一笔有效订单。</p>
+        </details>
+        <details class="rules-item">
+          <summary>摇号与中签</summary>
+          <p>报名截止后由定时任务触发摇号，随机种子由场次与报名截止时间决定，结果可复现。中签用户需在 30 分钟内完成支付，超时名额释放。</p>
+        </details>
+        <details class="rules-item">
+          <summary>支付与关单</summary>
+          <p>抢购订单需在 15 分钟内支付，超时自动关单并回滚库存。关单消息与库存回滚均幂等，重复消息不会重复加库存。</p>
+        </details>
+        <details class="rules-item">
+          <summary>优惠券使用</summary>
+          <p>余量抢购与商城普通购买支持优惠券；抽签中签订单默认不可使用折扣券，是否支持由场次配置决定。单笔订单最多使用 1 张券，不支持叠加。</p>
+        </details>
+        <details class="rules-item">
+          <summary>候补与退款</summary>
+          <p>v1 不自动候补，未中签用户可在余量抢购阶段继续参与。未核销订单支持退款，未过期优惠券按原规则退回，核销码同步作废。</p>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <div class="buy-bar">
+    <div class="buy-price">剩余 68 / 300<strong>¥399</strong></div>
+    <a class="btn btn-yellow" href="./confirm.html">报名抽签</a>
+  </div>
+
+  <footer class="footer">
+    <span>PopDrop · 个人学习实践项目 · 页面为静态高保真原型</span>
+    <span>素材为 AI 生成占位图，上线前替换</span>
+  </footer>
+
+  <nav class="bottom-tab">
+    <a class="tab-item" href="./index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg>
+      <span>首页</span>
+    </a>
+    <a class="tab-item is-active" href="./calendar.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+      <span>日历</span>
+    </a>
+    <a class="tab-item" href="./index.html#hot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>商城</span>
+    </a>
+    <a class="tab-item" href="./coupons.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/><path d="M13 7v2M13 13v2M13 19v2"/></svg>
+      <span>券包</span>
+    </a>
+    <a class="tab-item" href="./coupons.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <script>
+    const base = Date.now();
+    const pad = (n) => String(n).padStart(2, "0");
+    document.querySelectorAll("[data-countdown-hours]").forEach((el) => {
+      el.dataset.target = String(base + Number(el.dataset.countdownHours) * 3600000);
+    });
+    function tick() {
+      document.querySelectorAll("[data-countdown-hours]").forEach((el) => {
+        let diff = Math.max(0, Number(el.dataset.target) - Date.now());
+        const h = Math.floor(diff / 3600000);
+        diff -= h * 3600000;
+        const m = Math.floor(diff / 60000);
+        diff -= m * 60000;
+        const s = Math.floor(diff / 1000);
+        el.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+      });
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

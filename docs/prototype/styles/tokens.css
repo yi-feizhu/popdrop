@@ -1,0 +1,42 @@
+:root {
+  /* 色彩 */
+  --pd-yellow: #ffd400;
+  --pd-yellow-deep: #ffc400;
+  --pd-yellow-soft: #fff3b0;
+  --pd-bg: #fffbf0;
+  --pd-card: #ffffff;
+  --pd-text: #1a1a1a;
+  --pd-muted: #8c8c8c;
+  --pd-line: #f0e6c8;
+  --pd-accent: #ff5a3c;
+  --pd-mint: #b9f3c9;
+  --pd-lilac: #d9c9ff;
+  --pd-gold: #f5b400;
+
+  /* 圆角与阴影 */
+  --radius-xl: 28px;
+  --radius-card: 24px;
+  --radius-inner: 20px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-yellow: 0 8px 24px rgba(255, 196, 0, 0.18);
+  --shadow-float: 0 12px 30px rgba(0, 0, 0, 0.16);
+
+  /* 布局 */
+  --max-width: 1240px;
+  --topbar-height: 64px;
+
+  /* 字体 */
+  --font-body: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
+  --font-display: "Smiley Sans", "Alibaba PuHuiTi", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-num: "DIN Alternate", "Inter", "PingFang SC", system-ui, sans-serif;
+
+  /* 间距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}
