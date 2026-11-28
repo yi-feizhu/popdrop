@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据概览 · PopDrop 运营后台</title>
+  <link rel="stylesheet" href="./styles/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="admin-logo" href="./admin-dashboard.html">
+        <span class="admin-logo-mark">P</span>
+        <span class="admin-logo-text">PopDrop</span>
+        <span class="admin-logo-sub">ADMIN</span>
+      </a>
+
+      <nav class="admin-menu">
+        <div class="admin-menu-group">概览</div>
+        <a class="admin-menu-item is-active" href="./admin-dashboard.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/></svg>
+          <span>数据概览</span>
+        </a>
+
+        <div class="admin-menu-group">商品与发售</div>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+          <span>商品管理</span>
+        </a>
+        <a class="admin-menu-item" href="./admin-drop.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="m9 16 2 2 4-4"/></svg>
+          <span>发售管理</span>
+        </a>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="3"/></svg>
+          <span>抽签管理</span>
+        </a>
+
+        <div class="admin-menu-group">营销与交易</div>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/><path d="M13 7v2M13 13v2M13 19v2"/></svg>
+          <span>券模板</span>
+        </a>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M16 10v4M10 16v4"/></svg>
+          <span>发券任务</span>
+        </a>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+          <span>订单管理</span>
+        </a>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+          <span>核销记录</span>
+        </a>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+          <span>操作日志</span>
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-foot">v1.0.0 · 本地演示环境<br />仅限运营人员使用</div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-breadcrumb"><span>运营后台</span><span>/</span><strong>数据概览</strong></div>
+        <div class="admin-topbar-spacer"></div>
+        <div class="admin-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>搜索订单号 / 商品 / 用户</span>
+        </div>
+        <button class="admin-icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        </button>
+        <div class="admin-user">
+          <span class="admin-avatar">运</span>
+          <span class="admin-user-name">运营账号<span class="admin-user-role">超级管理员</span></span>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">数据概览</h1>
+            <p class="admin-page-desc">今日数据 · 2026-11-28 14:30 · 数据每 60 秒刷新</p>
+          </div>
+          <div class="admin-page-actions">
+            <button class="btn-admin-ghost" type="button">导出报表</button>
+            <a class="btn-admin-primary" href="./admin-drop.html">新建发售</a>
+          </div>
+        </div>
+
+        <section class="kpi-grid">
+          <article class="kpi-card">
+            <p class="kpi-label">今日 GMV</p>
+            <p class="kpi-value">¥1,284,600</p>
+            <div class="kpi-foot"><span class="kpi-trend up">+12.8%</span><span>较昨日</span></div>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label">支付订单数</p>
+            <p class="kpi-value">3,482</p>
+            <div class="kpi-foot"><span class="kpi-trend up">+8.2%</span><span>较昨日</span></div>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label">核销率</p>
+            <p class="kpi-value">86.4%</p>
+            <div class="kpi-foot"><span class="kpi-trend up">+2.1%</span><span>较昨日</span></div>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label">活动参与人次</p>
+            <p class="kpi-value">12,860</p>
+            <div class="kpi-foot"><span class="kpi-trend down">-3.6%</span><span>较昨日</span></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">成交趋势</h2>
+                <p class="panel-sub">近 7 日 GMV 与订单量</p>
+              </div>
+              <div class="chart-legend"><span><i class="legend-dot"></i>GMV</span><span>订单量</span></div>
+            </div>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 640 220" preserveAspectRatio="none" aria-label="成交趋势图">
+                <defs>
+                  <linearGradient id="chartArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFD400" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#FFD400" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <g stroke="#F1F3F5" stroke-width="1">
+                  <line x1="0" y1="40" x2="640" y2="40" />
+                  <line x1="0" y1="85" x2="640" y2="85" />
+                  <line x1="0" y1="130" x2="640" y2="130" />
+                  <line x1="0" y1="175" x2="640" y2="175" />
+                </g>
+                <path d="M0,168 C40,152 70,158 110,140 C150,122 180,136 220,118 C260,100 300,116 340,94 C380,72 420,88 460,68 C500,50 540,64 580,46 L640,38 L640,220 L0,220 Z" fill="url(#chartArea)" />
+                <polyline points="0,168 110,140 220,118 340,94 460,68 580,46 640,38" fill="none" stroke="#FFC400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+                <g fill="#FFFFFF" stroke="#FFC400" stroke-width="2">
+                  <circle cx="0" cy="168" r="4" />
+                  <circle cx="110" cy="140" r="4" />
+                  <circle cx="220" cy="118" r="4" />
+                  <circle cx="340" cy="94" r="4" />
+                  <circle cx="460" cy="68" r="4" />
+                  <circle cx="580" cy="46" r="4" />
+                  <circle cx="640" cy="38" r="4" />
+                </g>
+              </svg>
+              <div class="chart-axis">
+                <span>11.22</span><span>11.23</span><span>11.24</span><span>11.25</span><span>11.26</span><span>11.27</span><span>11.28</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">活动热度 Top 5</h2>
+                <p class="panel-sub">按报名与抢购参与人次</p>
+              </div>
+              <a class="panel-link" href="./admin-drop.html">全部 →</a>
+            </div>
+            <div class="rank-list">
+              <div class="rank-item">
+                <span class="rank-no">1</span>
+                <div>
+                  <span class="rank-name">奶油熊 · 黄帽兜限定款</span>
+                  <div class="rank-bar"><span style="width: 88%;"></span></div>
+                </div>
+                <span class="rank-value">4,286</span>
+              </div>
+              <div class="rank-item">
+                <span class="rank-no">2</span>
+                <div>
+                  <span class="rank-name">云朵精灵 · 晚安款</span>
+                  <div class="rank-bar"><span style="width: 72%;"></span></div>
+                </div>
+                <span class="rank-value">3,510</span>
+              </div>
+              <div class="rank-item">
+                <span class="rank-no">3</span>
+                <div>
+                  <span class="rank-name">宇航小鹿 · 薄荷舱</span>
+                  <div class="rank-bar"><span style="width: 58%;"></span></div>
+                </div>
+                <span class="rank-value">2,840</span>
+              </div>
+              <div class="rank-item">
+                <span class="rank-no">4</span>
+                <div>
+                  <span class="rank-name">机械小狗 · 初代</span>
+                  <div class="rank-bar"><span style="width: 41%;"></span></div>
+                </div>
+                <span class="rank-value">1,976</span>
+              </div>
+              <div class="rank-item">
+                <span class="rank-no">5</span>
+                <div>
+                  <span class="rank-name">草莓兔 · 星标款</span>
+                  <div class="rank-bar"><span style="width: 27%;"></span></div>
+                </div>
+                <span class="rank-value">1,302</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="table-card">
+          <div class="table-head">
+            <h2 class="table-title">最新订单</h2>
+            <a class="panel-link" href="#">查看全部 →</a>
+          </div>
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>订单号</th>
+                  <th>用户</th>
+                  <th>商品</th>
+                  <th>实付</th>
+                  <th>状态</th>
+                  <th>下单时间</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>PD202611280012</td>
+                  <td>林小满</td>
+                  <td>奶油熊 · 黄帽兜限定款</td>
+                  <td>¥349.00</td>
+                  <td><span class="status status-paid">已支付</span></td>
+                  <td>14:12</td>
+                </tr>
+                <tr>
+                  <td>PD202611280011</td>
+                  <td>陈一禾</td>
+                  <td>宇航小鹿 · 薄荷舱</td>
+                  <td>¥459.00</td>
+                  <td><span class="status status-signup">待支付</span></td>
+                  <td>14:08</td>
+                </tr>
+                <tr>
+                  <td>PD202611280010</td>
+                  <td>周可</td>
+                  <td>云朵精灵 · 晚安款</td>
+                  <td>¥289.00</td>
+                  <td><span class="status status-live">已完成</span></td>
+                  <td>13:56</td>
+                </tr>
+                <tr>
+                  <td>PD202611280009</td>
+                  <td>许知夏</td>
+                  <td>机械小狗 · 初代</td>
+                  <td>¥529.00</td>
+                  <td><span class="status status-paid">已支付</span></td>
+                  <td>13:40</td>
+                </tr>
+                <tr>
+                  <td>PD202611280008</td>
+                  <td>罗一</td>
+                  <td>草莓兔 · 星标款</td>
+                  <td>¥259.00</td>
+                  <td><span class="status status-cancel">已取消</span></td>
+                  <td>13:22</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

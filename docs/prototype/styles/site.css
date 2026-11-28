@@ -298,9 +298,9 @@ p {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(255, 251, 240, 0) 38%,
-    rgba(255, 251, 240, 0.9) 64%,
-    #fffbf0 100%
+    rgba(255, 251, 240, 0) 30%,
+    rgba(255, 251, 240, 0.92) 52%,
+    #fffbf0 72%
   );
   z-index: 0;
 }

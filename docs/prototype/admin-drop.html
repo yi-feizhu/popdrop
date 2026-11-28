@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>发售管理 · PopDrop 运营后台</title>
+  <link rel="stylesheet" href="./styles/admin.css" />
+  <style>
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 40px;
+      z-index: 100;
+      padding: 12px 20px;
+      background: #1a1a1a;
+      color: #fff;
+      border-radius: 999px;
+      font-size: 12px;
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="admin-logo" href="./admin-dashboard.html">
+        <span class="admin-logo-mark">P</span>
+        <span class="admin-logo-text">PopDrop</span>
+        <span class="admin-logo-sub">ADMIN</span>
+      </a>
+
+      <nav class="admin-menu">
+        <div class="admin-menu-group">概览</div>
+        <a class="admin-menu-item" href="./admin-dashboard.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/></svg>
+          <span>数据概览</span>
+        </a>
+
+        <div class="admin-menu-group">商品与发售</div>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+          <span>商品管理</span>
+        </a>
+        <a class="admin-menu-item is-active" href="./admin-drop.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="m9 16 2 2 4-4"/></svg>
+          <span>发售管理</span>
+        </a>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="3"/></svg>
+          <span>抽签管理</span>
+        </a>
+
+        <div class="admin-menu-group">营销与交易</div>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/><path d="M13 7v2M13 13v2M13 19v2"/></svg>
+          <span>券模板</span>
+        </a>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M16 10v4M10 16v4"/></svg>
+          <span>发券任务</span>
+        </a>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+          <span>订单管理</span>
+        </a>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+          <span>核销记录</span>
+        </a>
+        <a class="admin-menu-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+          <span>操作日志</span>
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-foot">v1.0.0 · 本地演示环境<br />仅限运营人员使用</div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-breadcrumb"><span>运营后台</span><span>/</span><strong>发售管理</strong></div>
+        <div class="admin-topbar-spacer"></div>
+        <div class="admin-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>搜索场次 / 商品 / 品牌</span>
+        </div>
+        <button class="admin-icon-btn" type="button" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        </button>
+        <div class="admin-user">
+          <span class="admin-avatar">运</span>
+          <span class="admin-user-name">运营账号<span class="admin-user-role">超级管理员</span></span>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <h1 class="admin-page-title">发售管理</h1>
+            <p class="admin-page-desc">创建与管理优先购、抽签、余量抢购场次，配置库存与发售规则。</p>
+          </div>
+          <div class="admin-page-actions">
+            <button class="btn-admin-ghost" type="button" id="exportBtn">导出列表</button>
+            <button class="btn-admin-primary" type="button" id="createBtn">新建发售</button>
+          </div>
+        </div>
+
+        <section class="table-card">
+          <div class="filter-bar">
+            <input class="admin-input" type="text" placeholder="发售标题 / 商品 / 品牌" style="width: 220px;" />
+            <select class="admin-select">
+              <option>全部状态</option>
+              <option>待发布</option>
+              <option>报名中</option>
+              <option>进行中</option>
+              <option>已结束</option>
+              <option>已终止</option>
+            </select>
+            <select class="admin-select">
+              <option>全部类型</option>
+              <option>优先购</option>
+              <option>抽签</option>
+              <option>余量抢购</option>
+              <option>混合场</option>
+            </select>
+            <input class="admin-input" type="date" value="2026-11-28" style="width: 140px;" />
+            <button class="btn-admin-primary" type="button" style="height: 36px;">查询</button>
+            <button class="btn-admin-ghost" type="button" style="height: 36px;">重置</button>
+            <span class="filter-spacer"></span>
+            <span style="color: #9aa0a6; font-size: 11px;">共 6 个场次</span>
+          </div>
+
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>发售场次</th>
+                  <th>品牌</th>
+                  <th>类型</th>
+                  <th>开售时间</th>
+                  <th>库存进度</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="table-title-cell"><strong>奶油熊 · 黄帽兜限定发售</strong><span>ID 1001 ｜ 每人限购 1 件</span></td>
+                  <td>POPLAB</td>
+                  <td>混合场</td>
+                  <td>2026-12-01 19:30</td>
+                  <td>
+                    <div class="stock-cell">
+                      <div class="stock-progress"><span style="width: 77%;"></span></div>
+                      <span class="stock-text">232 / 300</span>
+                    </div>
+                  </td>
+                  <td><span class="status status-live">进行中</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="#">编辑</a>
+                      <a href="#">库存追加</a>
+                      <a class="muted" href="#">终止</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="table-title-cell"><strong>宇航小鹿 · 薄荷舱</strong><span>ID 1002 ｜ 抽签中签支付 30 分钟</span></td>
+                  <td>NOVA TOY</td>
+                  <td>抽签</td>
+                  <td>2026-12-02 20:00</td>
+                  <td>
+                    <div class="stock-cell">
+                      <div class="stock-progress"><span style="width: 60%;"></span></div>
+                      <span class="stock-text">120 / 200</span>
+                    </div>
+                  </td>
+                  <td><span class="status status-signup">报名中</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="#">编辑</a>
+                      <a href="#">抽签管理</a>
+                      <a class="muted" href="#">终止</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="table-title-cell"><strong>云朵精灵 · 晚安款</strong><span>ID 1003 ｜ 支持优惠券</span></td>
+                  <td>MOMO STUDIO</td>
+                  <td>余量抢购</td>
+                  <td>2026-12-03 12:00</td>
+                  <td>
+                    <div class="stock-cell">
+                      <div class="stock-progress"><span style="width: 0%;"></span></div>
+                      <span class="stock-text">0 / 150</span>
+                    </div>
+                  </td>
+                  <td><span class="status status-wait">待发布</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="#">编辑</a>
+                      <a href="#">发布</a>
+                      <a class="muted" href="#">删除</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="table-title-cell"><strong>机械小狗 · 初代</strong><span>ID 1004 ｜ 已售罄</span></td>
+                  <td>ROBO LAB</td>
+                  <td>余量抢购</td>
+                  <td>2026-12-05 20:00</td>
+                  <td>
+                    <div class="stock-cell">
+                      <div class="stock-progress"><span style="width: 100%;"></span></div>
+                      <span class="stock-text">100 / 100</span>
+                    </div>
+                  </td>
+                  <td><span class="status status-end">已结束</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="#">查看</a>
+                      <a href="#">复制场次</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="table-title-cell"><strong>草莓兔 · 星标款</strong><span>ID 1005 ｜ 隐藏款 1:72</span></td>
+                  <td>POPLAB</td>
+                  <td>混合场</td>
+                  <td>2026-12-02 12:00</td>
+                  <td>
+                    <div class="stock-cell">
+                      <div class="stock-progress"><span style="width: 67%;"></span></div>
+                      <span class="stock-text">80 / 120</span>
+                    </div>
+                  </td>
+                  <td><span class="status status-end">已结束</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="#">查看</a>
+                      <a href="#">导出结果</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="table-title-cell"><strong>星屿盲盒 · 第 3 弹</strong><span>ID 1006 ｜ 每人限购 2 件</span></td>
+                  <td>POPLAB</td>
+                  <td>抽签</td>
+                  <td>2026-12-06 12:00</td>
+                  <td>
+                    <div class="stock-cell">
+                      <div class="stock-progress"><span style="width: 0%;"></span></div>
+                      <span class="stock-text">0 / 500</span>
+                    </div>
+                  </td>
+                  <td><span class="status status-wait">待发布</span></td>
+                  <td>
+                    <div class="table-actions">
+                      <a href="#">编辑</a>
+                      <a href="#">发布</a>
+                      <a class="muted" href="#">删除</a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <span>共 6 条</span>
+            <button class="page-btn is-active" type="button">1</button>
+            <button class="page-btn" type="button">2</button>
+            <button class="page-btn" type="button">›</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">原型演示：该操作将在后端实现后接入</div>
+
+  <script>
+    const toast = document.getElementById("toast");
+    function showToast() {
+      toast.classList.add("is-show");
+      setTimeout(() => toast.classList.remove("is-show"), 1800);
+    }
+    document.getElementById("createBtn").addEventListener("click", showToast);
+    document.getElementById("exportBtn").addEventListener("click", showToast);
+    document.querySelectorAll(".table-actions a").forEach((el) => {
+      el.addEventListener("click", (event) => {
+        event.preventDefault();
+        showToast();
+      });
+    });
+  </script>
+</body>
+</html>
