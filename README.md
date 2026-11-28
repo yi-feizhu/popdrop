@@ -87,6 +87,8 @@ popdrop/
 原型为静态 HTML，不进入生产代码：
 
 - [C 端原型入口](docs/prototype/index.html)
+- [C 端个人中心](docs/prototype/profile.html)
+- [C 端券包](docs/prototype/coupons.html)
 - [后台登录](docs/prototype/admin-login.html)
 - [后台数据概览](docs/prototype/admin-dashboard.html)
 - [后台发售管理](docs/prototype/admin-drop.html)
@@ -94,6 +96,10 @@ popdrop/
 | C 端首页 | 后台数据概览 |
 |---|---|
 | ![C 端首页](docs/screenshots/home.png) | ![后台数据概览](docs/screenshots/admin-dashboard.png) |
+
+| 个人中心（桌面） | 个人中心（移动） |
+|---|---|
+| ![个人中心桌面](docs/screenshots/profile-desktop.png) | ![个人中心移动](docs/screenshots/profile-mobile.png) |
 
 | 后台登录 | 后台发售管理 |
 |---|---|

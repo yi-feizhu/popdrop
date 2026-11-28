@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的 · PopDrop</title>
+  <link rel="stylesheet" href="./styles/site.css" />
+  <link rel="stylesheet" href="./styles/profile.css" />
+</head>
+<body class="profile-page">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">P</span>
+        <span class="brand-name">PopDrop</span>
+      </a>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>搜索限量款 / 品牌 / 系列</span>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-link" href="./index.html">首页</a>
+        <a class="nav-link" href="./calendar.html">发售日历</a>
+        <a class="nav-link" href="./index.html#hot">商城</a>
+        <a class="nav-link" href="./drop.html">活动</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" type="button" aria-label="消息">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+        </button>
+        <a class="avatar" href="./profile.html">阿</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main profile-main">
+    <div class="profile-layout">
+      <aside class="profile-left">
+        <section class="profile-hero">
+          <span class="hero-glow"></span>
+          <svg class="hero-spark s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
+          <svg class="hero-spark s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
+          <svg class="hero-spark s3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>
+          <span class="hero-confetti c1"></span>
+          <span class="hero-confetti c2"></span>
+          <span class="hero-confetti c3"></span>
+
+          <div class="hero-top">
+            <h1 class="hero-title">我的</h1>
+            <div class="hero-actions">
+              <button class="hero-action" type="button" aria-label="消息" data-placeholder="消息中心">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              </button>
+              <button class="hero-action" type="button" aria-label="设置" data-placeholder="设置">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <img class="profile-toy" src="../../popdrop-web/public/assets/product-02.jpg" alt="原创潮玩公仔占位图" />
+
+          <div class="profile-user">
+            <div class="profile-avatar">
+              <img src="../../popdrop-web/public/assets/product-05.jpg" alt="用户头像占位图" />
+            </div>
+            <div class="profile-user-main">
+              <div class="profile-name-row">
+                <strong>潮玩玩家</strong>
+                <span class="member-tag">LV.3 收藏家</span>
+              </div>
+              <p class="profile-id">ID 10086</p>
+            </div>
+            <a class="profile-edit" href="#" data-placeholder="编辑资料">编辑资料 &gt;</a>
+          </div>
+        </section>
+
+        <section class="profile-stats" aria-label="账户概览">
+          <a class="stat-item" href="./coupons.html">
+            <strong class="stat-value" data-count="5">0</strong>
+            <span class="stat-label">可用券</span>
+          </a>
+          <a class="stat-item" href="#" data-placeholder="待核销订单">
+            <strong class="stat-value" data-count="2">0</strong>
+            <span class="stat-label">待核销</span>
+          </a>
+          <a class="stat-item" href="#" data-placeholder="我的抽签">
+            <strong class="stat-value" data-count="1">0</strong>
+            <span class="stat-label">抽签中</span>
+          </a>
+        </section>
+
+        <section class="profile-shortcuts" aria-label="快捷入口">
+          <a class="shortcut-card" href="#" data-placeholder="我的抽签">
+            <div class="shortcut-top">
+              <span class="shortcut-icon yellow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="3"/></svg>
+              </span>
+              <span class="shortcut-arrow">›</span>
+            </div>
+            <h3>我的抽签</h3>
+            <p>查看报名与中签结果</p>
+            <div class="shortcut-meta">
+              <span>报名中 <b>1</b></span>
+              <span>已中签 <b>1</b></span>
+            </div>
+          </a>
+
+          <a class="shortcut-card" href="./coupons.html">
+            <div class="shortcut-top">
+              <span class="shortcut-icon mint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#145c2b" stroke-width="2"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/><path d="M13 7v2M13 13v2M13 19v2"/></svg>
+              </span>
+              <span class="shortcut-arrow">›</span>
+            </div>
+            <h3>我的券包</h3>
+            <p>优惠券与资格券</p>
+            <div class="shortcut-meta">
+              <span>可用 <b>5</b></span>
+              <span>即将过期 <b>2</b></span>
+            </div>
+          </a>
+        </section>
+      </aside>
+
+      <div class="profile-right">
+        <section class="panel-card">
+          <div class="panel-head">
+            <h2 class="panel-title">我的订单</h2>
+            <a class="panel-link" href="#" data-placeholder="全部订单">全部订单 &gt;</a>
+          </div>
+          <div class="order-status-row">
+            <a class="order-status" href="#" data-placeholder="待支付订单">
+              <span class="order-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7a6100" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h3"/></svg>
+              </span>
+              <span>待支付</span>
+              <em class="badge">1</em>
+            </a>
+            <a class="order-status" href="#" data-placeholder="待发货订单">
+              <span class="order-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7a6100" stroke-width="2"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+              </span>
+              <span>待发货</span>
+              <em class="badge zero">0</em>
+            </a>
+            <a class="order-status" href="#" data-placeholder="待收货订单">
+              <span class="order-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7a6100" stroke-width="2"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>
+              </span>
+              <span>待收货</span>
+              <em class="badge">2</em>
+            </a>
+            <a class="order-status" href="#" data-placeholder="待核销订单">
+              <span class="order-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7a6100" stroke-width="2"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 12h8"/></svg>
+              </span>
+              <span>待核销</span>
+              <em class="badge">1</em>
+            </a>
+            <a class="order-status" href="#" data-placeholder="已完成订单">
+              <span class="order-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7a6100" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+              </span>
+              <span>已完成</span>
+              <em class="badge">5</em>
+            </a>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-head">
+            <h2 class="panel-title">我的抽签</h2>
+            <a class="panel-link" href="#" data-placeholder="全部抽签记录">全部记录 &gt;</a>
+          </div>
+          <div class="lottery-list">
+            <article class="lottery-item">
+              <div class="lottery-thumb">
+                <img src="../../popdrop-web/public/assets/product-02.jpg" alt="星屿漫游系列" />
+              </div>
+              <div class="lottery-content">
+                <div class="lottery-title-row">
+                  <h3>星屿漫游系列 · 限量 300 体</h3>
+                  <span class="status-pill status-signup">报名中</span>
+                </div>
+                <p class="lottery-meta">报名截止 12-01 20:00 ｜ 开奖后站内信通知</p>
+              </div>
+              <div class="lottery-side">
+                <span class="lottery-countdown" data-countdown-hours="30"></span>
+                <a class="btn btn-ghost btn-sm" href="./drop.html">查看详情</a>
+              </div>
+            </article>
+
+            <article class="lottery-item">
+              <div class="lottery-thumb">
+                <img src="../../popdrop-web/public/assets/product-01.jpg" alt="奶油熊盲盒隐藏款" />
+              </div>
+              <div class="lottery-content">
+                <div class="lottery-title-row">
+                  <h3>奶油熊盲盒 · 隐藏款</h3>
+                  <span class="status-pill status-won">已中签</span>
+                </div>
+                <p class="lottery-meta">支付截止 12-01 18:00 ｜ 超时名额释放</p>
+              </div>
+              <div class="lottery-side">
+                <span class="lottery-countdown" data-countdown-hours="8"></span>
+                <a class="btn btn-yellow btn-sm" href="./confirm.html">去支付</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="coupon-summary-card">
+          <div class="coupon-summary-main">
+            <h2 class="panel-title">我的券包</h2>
+            <div class="coupon-summary-stats">
+              <div class="coupon-stat">
+                <strong data-count="5">0</strong>
+                <span>可用</span>
+              </div>
+              <div class="coupon-stat">
+                <strong data-count="2">0</strong>
+                <span>即将过期</span>
+              </div>
+              <div class="coupon-stat">
+                <strong data-count="1">0</strong>
+                <span>资格券</span>
+              </div>
+            </div>
+          </div>
+          <a class="btn btn-yellow btn-sm" href="./coupons.html">去券包</a>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-head">
+            <h2 class="panel-title">更多功能</h2>
+          </div>
+          <div class="more-grid">
+            <a class="more-item" href="./calendar.html">
+              <span class="more-icon yellow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7a6100" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              </span>
+              <span>开售提醒</span>
+            </a>
+            <a class="more-item" href="./coupons.html">
+              <span class="more-icon mint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#145c2b" stroke-width="2"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/><path d="M13 7v2M13 13v2M13 19v2"/></svg>
+              </span>
+              <span>领券中心</span>
+            </a>
+            <a class="more-item" href="#" data-placeholder="收货地址">
+              <span class="more-icon lilac">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#4a2f86" stroke-width="2"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <span>收货地址</span>
+            </a>
+            <a class="more-item" href="#" data-placeholder="消费记录">
+              <span class="more-icon peach">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#a52a12" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+              </span>
+              <span>消费记录</span>
+            </a>
+            <a class="more-item" href="#" data-placeholder="抽签记录">
+              <span class="more-icon yellow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7a6100" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 9h6M9 13h6M9 17h4"/></svg>
+              </span>
+              <span>抽签记录</span>
+            </a>
+            <a class="more-item" href="./coupons.html">
+              <span class="more-icon mint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#145c2b" stroke-width="2"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/><path d="M13 7v2M13 13v2M13 19v2"/></svg>
+              </span>
+              <span>优惠券</span>
+            </a>
+            <a class="more-item" href="#" data-placeholder="帮助反馈">
+              <span class="more-icon lilac">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#4a2f86" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.8.7-1.7 1.2-1.7 2.7"/><path d="M12 17h.01"/></svg>
+              </span>
+              <span>帮助反馈</span>
+            </a>
+            <a class="more-item" href="#" data-placeholder="设置">
+              <span class="more-icon peach">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#a52a12" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+              </span>
+              <span>设置</span>
+            </a>
+          </div>
+        </section>
+
+        <div class="logout-wrap">
+          <button class="logout-btn" type="button" id="logoutBtn">退出登录</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-mask" id="logoutModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+      <h3 id="logoutTitle">确认退出登录？</h3>
+      <p>退出后需要重新登录才能查看订单、抽签与券包。</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="cancelLogout">取消</button>
+        <button class="btn btn-dark" type="button" id="confirmLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-toast" id="profileToast">原型演示：功能将在后续接入</div>
+
+  <nav class="bottom-tab">
+    <a class="tab-item" href="./index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg>
+      <span>首页</span>
+    </a>
+    <a class="tab-item" href="./calendar.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+      <span>日历</span>
+    </a>
+    <a class="tab-item" href="./index.html#hot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>商城</span>
+    </a>
+    <a class="tab-item" href="./coupons.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/><path d="M13 7v2M13 13v2M13 19v2"/></svg>
+      <span>券包</span>
+    </a>
+    <a class="tab-item is-active" href="./profile.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <script>
+    // 数字滚动
+    document.querySelectorAll("[data-count]").forEach((el) => {
+      const target = Number(el.dataset.count) || 0;
+      const duration = 720;
+      const start = performance.now();
+      function step(now) {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = String(Math.round(target * eased));
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = String(target);
+        }
+      }
+      requestAnimationFrame(step);
+    });
+
+    // 倒计时
+    const pad = (n) => String(n).padStart(2, "0");
+    const base = Date.now();
+    document.querySelectorAll("[data-countdown-hours]").forEach((el) => {
+      el.dataset.target = String(base + Number(el.dataset.countdownHours) * 3600000);
+    });
+    function tickCountdown() {
+      document.querySelectorAll("[data-countdown-hours]").forEach((el) => {
+        let diff = Math.max(0, Number(el.dataset.target) - Date.now());
+        const d = Math.floor(diff / 86400000);
+        diff -= d * 86400000;
+        const h = Math.floor(diff / 3600000);
+        diff -= h * 3600000;
+        const m = Math.floor(diff / 60000);
+        diff -= m * 60000;
+        const s = Math.floor(diff / 1000);
+        el.textContent = d > 0
+          ? `${d}天 ${pad(h)}:${pad(m)}:${pad(s)}`
+          : `${pad(h)}:${pad(m)}:${pad(s)}`;
+      });
+    }
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+
+    // 占位交互
+    const toast = document.getElementById("profileToast");
+    let toastTimer = null;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("is-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("is-show"), 1600);
+    }
+    document.querySelectorAll("[data-placeholder]").forEach((el) => {
+      el.addEventListener("click", (event) => {
+        event.preventDefault();
+        const name = el.dataset.placeholder || "该功能";
+        console.log("[PopDrop] 跳转占位：", name);
+        showToast(`原型演示：${name}将在后续接入`);
+      });
+    });
+
+    // 抽签卡片整卡可点击
+    document.querySelectorAll(".lottery-item").forEach((item) => {
+      item.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
+        const name = item.querySelector("h3")?.textContent || "抽签详情";
+        console.log("[PopDrop] 跳转占位：", name);
+        showToast(`原型演示：${name}详情将在后续接入`);
+      });
+    });
+
+    // 退出登录二次确认
+    const logoutModal = document.getElementById("logoutModal");
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      logoutModal.hidden = false;
+    });
+    document.getElementById("cancelLogout").addEventListener("click", () => {
+      logoutModal.hidden = true;
+    });
+    logoutModal.addEventListener("click", (event) => {
+      if (event.target === logoutModal) {
+        logoutModal.hidden = true;
+      }
+    });
+    document.getElementById("confirmLogout").addEventListener("click", () => {
+      logoutModal.hidden = true;
+      showToast("原型演示：已退出登录");
+      console.log("[PopDrop] 退出登录");
+    });
+  </script>
+</body>
+</html>

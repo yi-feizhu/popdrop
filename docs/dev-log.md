@@ -72,6 +72,29 @@
 - 确认 VM 固定 IP 与 SSH 方式，启动 MySQL / Redis / Nacos / RocketMQ 并验证连通。
 - 配置 GitHub 远程仓库并完成首次推送。
 
+## 2026-11-28 · D3 补充：C 端个人中心重做
+
+### 今日完成
+
+- 新增 `docs/prototype/profile.html` 与 `styles/profile.css`，把「我的」从券包列表改成真正的个人中心。
+- 页面结构：黄色渐变头部 + 三格数字 + 两个快捷卡 + 我的订单 + 最近抽签 + 券包摘要 + 更多功能 + 退出登录。
+- 桌面端左右两栏，左栏 360px 个人信息与快捷入口可 sticky；移动端单栏并按顺序堆叠。
+- 保留 `coupons.html` 券包页不动，仅把券包作为个人中心的一个入口。
+- 更新所有 C 端页面的顶部头像与底部「我的」Tab，统一跳转到 `profile.html`。
+- 数字进入页面从 0 滚动到目标值；抽签卡、订单状态、快捷卡、功能图标支持点击占位反馈。
+- 退出登录增加二次确认弹窗。
+- 使用 Puppeteer + 本机 Edge 在 1440px 与 390px 下截图，验证 `scrollWidth` 与视口一致，无横向滚动。
+
+### 遇到的问题
+
+1. Edge headless 的 `--window-size=390` 会被 Windows 最小窗口宽度限制为约 489px，导致截图被裁切；改用 Puppeteer 设置真实 390px 视口后解决。
+2. 静态原型无法做到 Vue Router 的无刷新 Tab 切换；当前用页面跳转，Phase 6 迁移到 Vue 时改为路由切换。
+
+### 交付截图
+
+- `docs/screenshots/profile-desktop.png`
+- `docs/screenshots/profile-mobile.png`
+
 ### 环境备忘
 
 | 项 | 值 |
