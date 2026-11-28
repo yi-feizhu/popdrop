@@ -138,7 +138,8 @@ popdrop/
 ### 启动步骤（Phase 1 交付后补齐）
 
 1. 在 Linux VM 启动中间件：`cd deploy && cp .env.example .env && docker compose up -d`。
-2. 初始化数据库：执行 `deploy/sql/popdrop.sql`，创建 5 个 Schema 与全部表。
+   - 国内网络若无法拉取 RocketMQ 镜像，可只启动 `mysql redis nacos`，RocketMQ 5.2.0 用官方二进制包运行，端口保持 `9876/10911`。
+2. 初始化数据库：MySQL 首次启动会自动执行 `deploy/sql/*.sql`；手动执行时按 `01-databases.sql` → `06-admin.sql` 顺序，创建 5 个 Schema 与 23 张表。
 3. 打包后端：`mvn clean package -DskipTests`。
 4. 按 gateway → user → trade → marketing → settlement → admin 顺序启动服务。
 5. 启动前端：`cd popdrop-web && npm install && npm run dev`。
