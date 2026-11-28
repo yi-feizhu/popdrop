@@ -48,6 +48,30 @@
 - 编写 `docs/api-contract.md`，覆盖 C 端与后台核心接口、统一响应、错误码、鉴权约定。
 - 创建 GitHub 远程仓库说明与首次推送步骤，补齐根 README、LICENSE。
 
+## 2026-11-28 · D3 后台原型与接口契约
+
+### 今日完成
+
+- 完成后台 3 页静态原型：登录、数据概览、发售管理，统一浅灰背景 + 白色侧边栏 + 黄色主按钮。
+- 后台登录页支持表单提交跳转看板，发售管理页提供筛选栏、6 行场次表格、库存进度条、状态标签与分页。
+- 编写 `docs/api-contract.md`：统一响应、错误码、JWT 鉴权、分页、幂等、C 端/后台/内部接口、MQ 消息与场次配置。
+- 补齐根 `README.md` 与 `LICENSE`，加入架构图、技术栈、服务划分、原型截图、Roadmap 与素材声明。
+- 修复 C 端首页 Hero 图片右侧接缝：调整渐变遮罩范围，过渡更自然。
+- 使用 Edge headless 在 1440px 下截图验证 C 端首页 4 列商品与后台 3 页布局，并保存到 `docs/screenshots/`。
+
+### 遇到的问题
+
+1. 浏览器子代理截图能力受限，改用本机 Edge headless 截图复核视觉。
+2. 远程 GitHub 仓库已创建，但仓库地址尚未提供，暂未配置 `origin`。
+3. 中间件 Linux VM 尚未创建，D4 先交付 compose 与初始化 SQL，VM 就绪后再联调。
+
+### 明日计划（D4）
+
+- 编写 `deploy/docker-compose.yml`、`deploy/.env.example`、`deploy/nginx/popdrop.conf`。
+- 编写 `deploy/sql/popdrop.sql`：5 个 Schema、全部表、索引与初始化数据。
+- 确认 VM 固定 IP 与 SSH 方式，启动 MySQL / Redis / Nacos / RocketMQ 并验证连通。
+- 配置 GitHub 远程仓库并完成首次推送。
+
 ### 环境备忘
 
 | 项 | 值 |
