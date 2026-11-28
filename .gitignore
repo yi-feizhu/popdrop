@@ -1,0 +1,57 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+dependency-reduced-pom.xml
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+
+# Node / 前端
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 配置与密钥（只提交 example）
+.env
+.env.*
+!.env.example
+application-local.yaml
+application-local.yml
+application-prod.yaml
+application-prod.yml
+
+# 日志与临时文件
+logs/
+*.log
+*.pid
+*.hprof
+tmp/
+temp/
+
+# 测试与压测产物
+*.jtl
+jmeter-report/
+test-output/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 上传附件
+.uploads/
