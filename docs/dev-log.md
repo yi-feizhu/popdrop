@@ -194,3 +194,36 @@
 | Git | 2.54.0，全局身份已配置 |
 | 前端构建 | Vite 5（Node 18+） |
 | 中间件 | Ubuntu 22.04.5 VM + Docker：MySQL 8.0.36、Redis 7.2.5、Nacos 2.3.2、RocketMQ 5.2.0 |
+
+## 2026-11-29 · D5 父工程、framework 与用户服务
+
+### 今日完成
+
+- 新建父 POM：`spring-boot-starter-parent` 3.0.7 为父，导入 Spring Cloud 2022.0.3 与 Spring Cloud Alibaba 2022.0.0.0 BOM，统一 MyBatis-Plus 3.5.7、Knife4j 4.3.0、jjwt 0.11.5。
+- 新建 `popdrop-framework`：统一响应 `Result`/`ResultCode`（`code` 为字符串，成功 `"0"`）、`RequestContext`、`BizException`、`GlobalExceptionHandler`、`RequestIdFilter`、`InternalAuthFilter`、`JwtProperties`/`JwtUtil`/`LoginUser`/`UserContext`、`UserAuthInterceptor`/`AdminAuthInterceptor`。
+- 新建 `popdrop-user`：注册、登录、`/users/me`，MyBatis-Plus 分页，BCrypt 密码，Nacos 注册，Knife4j 文档。
+- 端口对齐架构文档：user 固定 `10060`，网关 `10000`，后续服务按 `10010/10020/10030/10040` 分配。
+- 配置全部走环境变量：`MYSQL_*`、`NACOS_ADDR`、`POPDROP_JWT_SECRET`、`POPDROP_INTERNAL_TOKEN`，仓库只保留 `application-example.yaml`。
+
+### 验证结果
+
+- `mvn -q -DskipTests package` 通过，服务启动成功。
+- `/actuator/health` 返回 UP；Nacos 实例 `192.168.30.1:10060` healthy，服务列表含 `popdrop-user`。
+- 注册 `demo` 成功；登录返回 JWT，`expiresIn=7200`；`/users/me` 带 token 返回用户信息。
+- 无 token 访问 `/users/me` → HTTP 401 `A0002`；非法 token 同样 401。
+- malformed JSON 请求体 → `A0001`「请求体格式错误」；重复注册 → `A0103`；错误密码 → `A0102`；参数校验失败 → `A0001`。
+- 中文昵称入库后用 `HEX(nickname)` 校验为正确 UTF-8，终端乱码仅影响 PowerShell 5 显示。
+
+### 遇到的问题
+
+1. framework 捕获 `DuplicateKeyException` 需要 `spring-tx`，已在 framework POM 补依赖。
+2. `spring-boot-maven-plugin` 版本曾被解析成 `1.0.0-SNAPSHOT`，改为根 POM 的 `${spring-boot.version}` 后解决。
+3. PowerShell 5 下 `Invoke-RestMethod` 把 UTF-8 当 Latin-1 显示，导致中文昵称乱码，已用数据库 HEX 验证数据正确。
+4. 非法 JSON 原本落到通用异常返回 `B0001`，补 `HttpMessageNotReadableException` 处理器后返回 `A0001`。
+5. 首次实现 user 端口误用默认 `8081`，已按架构文档改为 `10060` 并重新验证 Nacos 注册。
+
+### 明日计划（D6）
+
+- 新建 `popdrop-gateway`，路由 `/api/user/**` 到 `popdrop-user`，走 Nacos 服务发现。
+- 网关统一鉴权、透传 `X-Request-Id`、剥离伪造的 `X-User-Id`。
+- 验证经网关完成注册、登录、`/users/me` 的完整闭环。

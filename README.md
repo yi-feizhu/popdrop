@@ -7,7 +7,7 @@ PopDrop 面向潮玩与收藏玩具场景：品牌方在运营后台创建限量
 
 项目为个人学习实践项目，使用全新代码与提交历史，不包含任何第三方项目源码。
 
-当前阶段：**Phase 0 立项设计已完成（D1–D3）**，下一步进入 Phase 1 环境与工程骨架。
+当前阶段：**Phase 1 工程骨架进行中（D1–D5 已完成）**，已交付中间件、建库建表、父工程、`popdrop-framework` 与 `popdrop-user`；下一步 D6 网关。
 
 ## 架构
 
@@ -135,17 +135,28 @@ popdrop/
 | Nacos | 2.3.x |
 | RocketMQ | 5.2.x |
 
-### 启动步骤（Phase 1 交付后补齐）
+### 启动步骤
 
 1. 在 Linux VM 启动中间件：`cd deploy && cp .env.example .env && docker compose up -d`。
    - 国内网络若无法拉取 RocketMQ 镜像，可只启动 `mysql redis nacos`，RocketMQ 5.2.0 用官方二进制包运行，端口保持 `9876/10911`。
 2. 初始化数据库：MySQL 首次启动会自动执行 `deploy/sql/*.sql`；手动执行时按 `01-databases.sql` → `06-admin.sql` 顺序，创建 5 个 Schema 与 23 张表。
 3. 打包后端：`mvn clean package -DskipTests`。
-4. 按 gateway → user → trade → marketing → settlement → admin 顺序启动服务。
-5. 启动前端：`cd popdrop-web && npm install && npm run dev`。
-6. 访问网关 `http://{gateway-host}:10000`，前端由 Vite 代理 `/api` 到网关。
+4. 启动服务，配置通过环境变量注入（D5 已可启动 `popdrop-user`）：
 
-> 当前仓库处于 Phase 0，后端工程与 `deploy/` 将在 Phase 1 按天增量提交。
+```powershell
+$env:MYSQL_HOST='192.168.30.50'; $env:MYSQL_PORT='3306'
+$env:MYSQL_USER='root'; $env:MYSQL_PASSWORD='<数据库密码>'
+$env:NACOS_ADDR='192.168.30.50:8848'; $env:NACOS_NAMESPACE='public'
+$env:POPDROP_JWT_SECRET='<至少 32 字符随机串>'
+$env:POPDROP_INTERNAL_TOKEN='<随机串>'
+java -jar popdrop-user/target/popdrop-user-1.0.0-SNAPSHOT.jar
+```
+
+5. 后续按 gateway → user → trade → marketing → settlement → admin 顺序启动。
+6. 启动前端：`cd popdrop-web && npm install && npm run dev`。
+7. 访问网关 `http://{gateway-host}:10000`，前端由 Vite 代理 `/api` 到网关。
+
+> 当前仓库处于 Phase 1，服务与 `deploy/` 按天增量提交；D5 阶段可直连 `popdrop-user:10060` 自测接口。
 
 ## 设计亮点（规划并逐步落地）
 
