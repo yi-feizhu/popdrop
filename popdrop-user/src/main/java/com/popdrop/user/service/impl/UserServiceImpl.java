@@ -1,96 +1,124 @@
 package com.popdrop.user.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.popdrop.framework.common.exception.BizException;
 import com.popdrop.framework.common.result.ResultCode;
 import com.popdrop.framework.security.JwtUtil;
-import com.popdrop.user.dto.LoginRequest;
-import com.popdrop.user.dto.RegisterRequest;
-import com.popdrop.user.entity.User;
-import com.popdrop.user.mapper.UserMapper;
+import com.popdrop.user.dao.entity.UserDO;
+import com.popdrop.user.dao.mapper.UserMapper;
+import com.popdrop.user.dto.req.UserLoginReqDTO;
+import com.popdrop.user.dto.req.UserRegisterReqDTO;
+import com.popdrop.user.dto.resp.UserLoginRespDTO;
+import com.popdrop.user.dto.resp.UserRespDTO;
 import com.popdrop.user.service.UserService;
-import com.popdrop.user.vo.LoginVO;
-import com.popdrop.user.vo.UserVO;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+/**
+ * 用户业务逻辑实现层
+ */
 @Service
-public class UserServiceImpl implements UserService {
+@RequiredArgsConstructor
+public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements UserService {
 
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
 
-    public UserServiceImpl(UserMapper userMapper, PasswordEncoder passwordEncoder, JwtUtil jwtUtil) {
-        this.userMapper = userMapper;
-        this.passwordEncoder = passwordEncoder;
-        this.jwtUtil = jwtUtil;
-    }
-
+    /**
+     * 用户注册
+     * @param requestParam 注册请求参数
+     * @return 注册成功后的用户信息
+     */
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public UserVO register(RegisterRequest request) {
-        Long usernameCount = userMapper.selectCount(
-                new LambdaQueryWrapper<User>().eq(User::getUsername, request.getUsername()));
-        if (usernameCount != null && usernameCount > 0) {
+    public UserRespDTO register(UserRegisterReqDTO requestParam) {
+        // 先查重是为了给出明确提示；并发场景下仍由唯一索引兜底，见下方 catch
+        // 用户名查重
+        if (lambdaQuery().eq(UserDO::getUsername, requestParam.getUsername()).exists()) {
             throw new BizException(ResultCode.USER_EXISTS, "用户名已存在");
         }
-        Long phoneCount = userMapper.selectCount(
-                new LambdaQueryWrapper<User>().eq(User::getPhone, request.getPhone()));
-        if (phoneCount != null && phoneCount > 0) {
+        // 手机号查重
+        if (lambdaQuery().eq(UserDO::getPhone, requestParam.getPhone()).exists()) {
             throw new BizException(ResultCode.USER_EXISTS, "手机号已注册");
         }
 
-        User user = new User();
-        user.setUsername(request.getUsername());
-        user.setPhone(request.getPhone());
-        user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
-        user.setNickname(StringUtils.hasText(request.getNickname()) ? request.getNickname() : "潮玩玩家");
-        user.setAvatarUrl("");
-        user.setMemberLevel(1);
-        user.setMemberTitle("新手玩家");
-        user.setStatus(1);
+        UserDO userDO = UserDO.builder()
+                .username(requestParam.getUsername())
+                .phone(requestParam.getPhone())
+                // 密码只保存 BCrypt 摘要，任何日志与响应都不得出现明文
+                .passwordHash(passwordEncoder.encode(requestParam.getPassword()))
+                .nickname(StringUtils.hasText(requestParam.getNickname()) ? requestParam.getNickname() : "潮玩玩家")
+                .avatarUrl("")
+                .memberLevel(1)
+                .memberTitle("新手玩家")
+                .status(1)
+                .build();
         try {
-            userMapper.insert(user);
+            userMapper.insert(userDO);
         } catch (DuplicateKeyException e) {
+            // 两次查重之间可能有并发注册插入成功，这里靠 uk_username / uk_phone 捕获并转成业务错误
             throw new BizException(ResultCode.USER_EXISTS, "用户名或手机号已存在");
         }
-        return UserVO.from(user);
+        UserRespDTO respDTO = new UserRespDTO();
+        BeanUtils.copyProperties(userDO, respDTO);
+        return respDTO;
     }
 
+    /**
+     * 用户登录，支持用户名或手机号
+     *
+     * @param requestParam 登录请求参数
+     * @return 访问令牌与用户信息
+     */
     @Override
     @Transactional(readOnly = true)
-    public LoginVO login(LoginRequest request) {
-        User user = userMapper.selectOne(new LambdaQueryWrapper<User>()
+    public UserLoginRespDTO login(UserLoginReqDTO requestParam) {
+        UserDO userDO = userMapper.selectOne(new LambdaQueryWrapper<UserDO>()
                 .and(wrapper -> wrapper
-                        .eq(User::getUsername, request.getAccount())
+                        .eq(UserDO::getUsername, requestParam.getAccount())
                         .or()
-                        .eq(User::getPhone, request.getAccount())));
-        if (user == null || !passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
+                        .eq(UserDO::getPhone, requestParam.getAccount())));
+        // 账号不存在与密码错误返回同一错误码，避免被用于枚举已注册账号
+        if (userDO == null || !passwordEncoder.matches(requestParam.getPassword(), userDO.getPasswordHash())) {
             throw new BizException(ResultCode.LOGIN_ERROR);
         }
-        if (user.getStatus() == null || user.getStatus() != 1) {
+        // 密码校验通过后再校验状态，避免向未认证请求泄露账号状态
+        if (userDO.getStatus() == null || userDO.getStatus() != 1) {
             throw new BizException(ResultCode.FORBIDDEN, "账号已被禁用");
         }
-        String token = jwtUtil.createUserToken(user.getId(), user.getUsername());
-        return LoginVO.builder()
+        String token = jwtUtil.createUserToken(userDO.getId(), userDO.getUsername());
+        UserRespDTO userRespDTO = new UserRespDTO();
+        BeanUtils.copyProperties(userDO, userRespDTO);
+        return UserLoginRespDTO.builder()
                 .accessToken(token)
                 .tokenType("Bearer")
                 .expiresIn(jwtUtil.getUserExpireSeconds())
-                .user(UserVO.from(user))
+                .user(userRespDTO)
                 .build();
     }
 
+    /**
+     * 根据用户 ID 查询用户信息
+     *
+     * @param userId 用户 ID
+     * @return 用户信息
+     */
     @Override
     @Transactional(readOnly = true)
-    public UserVO getById(Long userId) {
-        User user = userMapper.selectById(userId);
-        if (user == null) {
+    public UserRespDTO findUserById(Long userId) {
+        UserDO userDO = userMapper.selectById(userId);
+        if (userDO == null) {
             throw new BizException(ResultCode.USER_NOT_FOUND);
         }
-        return UserVO.from(user);
+        UserRespDTO respDTO = new UserRespDTO();
+        BeanUtils.copyProperties(userDO, respDTO);
+        return respDTO;
     }
 }
