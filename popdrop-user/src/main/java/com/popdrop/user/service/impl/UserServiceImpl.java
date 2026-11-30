@@ -106,7 +106,6 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
 
     /**
      * 根据用户 ID 查询用户信息
-     *
      * @param userId 用户 ID
      * @return 用户信息
      */

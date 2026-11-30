@@ -21,6 +21,7 @@
     <modules>
         <module>popdrop-framework</module>
         <module>popdrop-user</module>
+        <module>popdrop-gateway</module>
     </modules>
 
     <properties>

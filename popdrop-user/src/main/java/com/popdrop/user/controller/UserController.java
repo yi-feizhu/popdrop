@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @Tag(name = "用户")
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/user")
 @RequiredArgsConstructor
 public class UserController {
 
@@ -24,7 +24,6 @@ public class UserController {
 
     /**
      * 查询当前登录用户信息
-     *
      * @return 当前用户信息
      */
     @Operation(summary = "当前用户信息")

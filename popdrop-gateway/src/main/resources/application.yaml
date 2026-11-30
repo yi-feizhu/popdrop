@@ -1,0 +1,32 @@
+server:
+  port: 10000
+
+spring:
+  application:
+    name: popdrop-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:public}
+        group: DEFAULT_GROUP
+        register-enabled: true
+        fail-fast: false
+    gateway:
+      routes:
+        - id: popdrop-user
+          uri: lb://popdrop-user
+          predicates:
+            - Path=/api/user/**
+          filters:
+            # 去掉 /api 前缀：/api/user/register -> /user/register
+            - StripPrefix=1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always

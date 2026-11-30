@@ -1,0 +1,31 @@
+# PopDrop gateway 服务配置示例
+# 直接通过环境变量注入，不要把真实地址或密钥提交到仓库。
+#
+# 必填环境变量：
+#   NACOS_ADDR
+#
+# 可选：
+#   NACOS_NAMESPACE     默认 public
+
+server:
+  port: 10000
+
+spring:
+  application:
+    name: popdrop-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR}
+        namespace: ${NACOS_NAMESPACE:public}
+        group: DEFAULT_GROUP
+        register-enabled: true
+        fail-fast: false
+    gateway:
+      routes:
+        - id: popdrop-user
+          uri: lb://popdrop-user
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
