@@ -3,6 +3,7 @@
 #
 # 必填环境变量：
 #   NACOS_ADDR
+#   POPDROP_JWT_SECRET  必须与 user 服务一致，至少 32 字符
 #
 # 可选：
 #   NACOS_NAMESPACE     默认 public
@@ -29,3 +30,8 @@ spring:
             - Path=/api/user/**
           filters:
             - StripPrefix=1
+
+popdrop:
+  jwt:
+    secret: ${POPDROP_JWT_SECRET}
+    issuer: popdrop

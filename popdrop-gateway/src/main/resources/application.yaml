@@ -30,3 +30,9 @@ management:
   endpoint:
     health:
       show-details: always
+
+popdrop:
+  jwt:
+    # 必须与 user 服务使用同一个密钥，否则网关无法校验其签发的 token
+    secret: ${POPDROP_JWT_SECRET:}
+    issuer: popdrop
