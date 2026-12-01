@@ -39,11 +39,13 @@ public class JwtAuthGlobalFilter implements GlobalFilter, Ordered {
     private static final String REQUEST_ID_HEADER = "X-Request-Id";
 
     /**
-     * 免登录路径：注册、登录、健康检查
+     * 免登录路径：注册、登录、商品浏览、商品图片、健康检查
      */
     private static final List<String> WHITE_LIST = List.of(
             "/api/user/register",
             "/api/user/login",
+            "/api/product/**",
+            "/images/**",
             "/actuator/**"
     );
 

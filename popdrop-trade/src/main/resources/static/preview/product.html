@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PopDrop 商品预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      background: #f6f6f7;
+      color: #171717;
+    }
+    h1 { margin: 0 0 8px; font-size: 20px; }
+    .hint { margin: 0 0 20px; font-size: 13px; color: #6b7280; }
+    #status { font-size: 14px; color: #6b7280; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid rgba(23, 23, 23, 0.08);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: #eee;
+    }
+    .card-body { padding: 12px; }
+    .brand { margin: 0 0 4px; font-size: 12px; color: #6b7280; }
+    .name { margin: 0 0 8px; font-size: 14px; line-height: 20px; }
+    .price { font-size: 16px; font-weight: 600; color: #b45309; }
+    .price small { font-size: 12px; font-weight: 400; color: #9ca3af; margin-left: 6px; }
+  </style>
+</head>
+<body>
+  <h1>PopDrop 商品预览</h1>
+  <p class="hint">同源请求 <code>/product/page?current=1&amp;size=12</code>，图片来自 <code>/images/</code></p>
+  <p id="status">加载中…</p>
+  <div id="grid" class="grid"></div>
+
+  <script>
+    const statusEl = document.getElementById('status');
+    const gridEl = document.getElementById('grid');
+
+    function priceRange(item) {
+      if (!item.minPrice && !item.maxPrice) {
+        return '价格待定';
+      }
+      if (item.minPrice === item.maxPrice) {
+        return '¥' + item.minPrice;
+      }
+      return '¥' + item.minPrice + ' - ' + item.maxPrice;
+    }
+
+    function render(list) {
+      gridEl.innerHTML = list.map(function (item) {
+        return [
+          '<article class="card">',
+          '  <img src="' + item.coverUrl + '" alt="' + item.name + '" loading="lazy">',
+          '  <div class="card-body">',
+          '    <p class="brand">' + (item.brandName || '未知品牌') + '</p>',
+          '    <h2 class="name">' + item.name + '</h2>',
+          '    <p class="price">' + priceRange(item) + '<small>' + (item.category || '') + '</small></p>',
+          '  </div>',
+          '</article>'
+        ].join('');
+      }).join('');
+    }
+
+    fetch('/product/page?current=1&size=12')
+      .then(function (resp) { return resp.json(); })
+      .then(function (result) {
+        if (result.code !== '0') {
+          statusEl.textContent = '加载失败：' + result.message;
+          return;
+        }
+        const records = (result.data && result.data.records) || [];
+        statusEl.textContent = '共 ' + (result.data ? result.data.total : 0) + ' 个商品';
+        render(records);
+      })
+      .catch(function (err) {
+        statusEl.textContent = '请求异常：' + err.message;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# PopDrop trade 服务配置示例
+# 直接通过环境变量注入，不要把真实密码提交到仓库。
+#
+# 必填环境变量：
+#   MYSQL_HOST / MYSQL_PORT / MYSQL_USER / MYSQL_PASSWORD
+#   NACOS_ADDR
+#
+# 可选：
+#   NACOS_NAMESPACE     默认 public
+
+server:
+  port: 10020
+
+spring:
+  application:
+    name: popdrop-trade
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST}:${MYSQL_PORT:3306}/popdrop_trade?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR}
+        namespace: ${NACOS_NAMESPACE:public}
+        group: DEFAULT_GROUP
+        register-enabled: true
+        fail-fast: false

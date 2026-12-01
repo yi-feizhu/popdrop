@@ -21,6 +21,16 @@ spring:
           filters:
             # 去掉 /api 前缀：/api/user/register -> /user/register
             - StripPrefix=1
+        - id: popdrop-trade
+          uri: lb://popdrop-trade
+          predicates:
+            - Path=/api/product/**
+          filters:
+            - StripPrefix=1
+        - id: popdrop-trade-images
+          uri: lb://popdrop-trade
+          predicates:
+            - Path=/images/**
 
 management:
   endpoints:
