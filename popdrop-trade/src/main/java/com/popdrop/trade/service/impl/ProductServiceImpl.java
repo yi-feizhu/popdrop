@@ -5,6 +5,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.popdrop.framework.common.exception.BizException;
+import com.popdrop.framework.common.result.ResultCode;
 import com.popdrop.trade.dao.entity.BrandDO;
 import com.popdrop.trade.dao.entity.ProductDO;
 import com.popdrop.trade.dao.entity.ProductSkuDO;
@@ -13,7 +15,9 @@ import com.popdrop.trade.dao.mapper.ProductMapper;
 import com.popdrop.trade.dao.mapper.ProductSkuMapper;
 import com.popdrop.trade.dto.req.ProductPageQueryReqDTO;
 import com.popdrop.trade.dto.resp.PageRespDTO;
+import com.popdrop.trade.dto.resp.ProductDetailRespDTO;
 import com.popdrop.trade.dto.resp.ProductRespDTO;
+import com.popdrop.trade.dto.resp.ProductSkuRespDTO;
 import com.popdrop.trade.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
@@ -103,6 +107,37 @@ public class ProductServiceImpl implements ProductService {
     }
 
     /**
+     * 查询商品详情
+     *
+     * @param id 商品 ID
+     * @return 商品详情，包含 SKU 明细
+     */
+    @Override
+    @Transactional(readOnly = true)
+    public ProductDetailRespDTO findProductById(Long id) {
+        ProductDO product = productMapper.selectById(id);
+        // 下架商品与不存在返回同一错误码，避免暴露下架商品
+        if (product == null || !Integer.valueOf(1).equals(product.getStatus())) {
+            throw new BizException(ResultCode.PRODUCT_NOT_FOUND);
+        }
+
+        ProductDetailRespDTO respDTO = new ProductDetailRespDTO();
+        BeanUtils.copyProperties(product, respDTO);
+        respDTO.setCoverUrl(product.getMainImage());
+        respDTO.setImages(parseImages(product.getImages()));
+
+        BrandDO brand = brandMapper.selectById(product.getBrandId());
+        respDTO.setBrandName(brand == null ? "" : brand.getBrandName());
+
+        List<ProductSkuDO> skus = productSkuMapper.selectList(new LambdaQueryWrapper<ProductSkuDO>()
+                .eq(ProductSkuDO::getProductId, id)
+                .eq(ProductSkuDO::getStatus, 1)
+                .orderByAsc(ProductSkuDO::getId));
+        respDTO.setSkus(skus.stream().map(this::toSkuRespDTO).collect(Collectors.toList()));
+        return respDTO;
+    }
+
+    /**
      * 按排序参数拼接排序条件
      *
      * @param wrapper 查询条件
@@ -151,6 +186,23 @@ public class ProductServiceImpl implements ProductService {
             respDTO.setMaxPrice(formatPrice(Collections.max(prices)));
         }
         return respDTO;
+    }
+
+    /**
+     * 组装 SKU 返回对象
+     *
+     * @param sku SKU 实体
+     * @return SKU 返回对象
+     */
+    private ProductSkuRespDTO toSkuRespDTO(ProductSkuDO sku) {
+        return ProductSkuRespDTO.builder()
+                .skuId(sku.getId())
+                .spec(sku.getSpec())
+                .price(formatPrice(sku.getPrice()))
+                .originalPrice(formatPrice(sku.getOriginalPrice()))
+                .stock(sku.getStock())
+                .imageUrl(sku.getImage())
+                .build();
     }
 
     /**

@@ -18,6 +18,8 @@ public enum ResultCode {
     LOGIN_ERROR("A0102", "账号或密码错误"),
     USER_EXISTS("A0103", "用户已存在"),
 
+    PRODUCT_NOT_FOUND("A0201", "商品不存在"),
+
     SYSTEM_BUSY("B0001", "系统繁忙，请稍后重试"),
     DB_ERROR("B0101", "数据库异常"),
     CACHE_ERROR("B0201", "缓存异常"),

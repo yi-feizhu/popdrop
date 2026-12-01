@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PopDrop 商品详情预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      background: #f6f6f7;
+      color: #171717;
+    }
+    h1 { margin: 0 0 8px; font-size: 20px; }
+    .hint { margin: 0 0 20px; font-size: 13px; color: #6b7280; }
+    #status { font-size: 14px; color: #6b7280; }
+    .detail {
+      display: grid;
+      grid-template-columns: minmax(260px, 380px) 1fr;
+      gap: 24px;
+      margin-top: 16px;
+    }
+    @media (max-width: 760px) {
+      .detail { grid-template-columns: 1fr; }
+    }
+    .cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #eee;
+      border: 1px solid rgba(23, 23, 23, 0.08);
+    }
+    .info h2 { margin: 0 0 6px; font-size: 22px; }
+    .meta { margin: 0 0 12px; font-size: 13px; color: #6b7280; }
+    .price { font-size: 20px; font-weight: 600; color: #b45309; margin: 0 0 16px; }
+    .desc { margin: 0 0 20px; font-size: 14px; line-height: 22px; color: #374151; }
+    .section-title { margin: 0 0 10px; font-size: 15px; }
+    .gallery { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .gallery img {
+      width: 96px; height: 96px; object-fit: cover;
+      border-radius: 8px; border: 1px solid rgba(23, 23, 23, 0.08);
+    }
+    .sku-list { display: grid; gap: 10px; }
+    .sku {
+      display: flex; align-items: center; gap: 12px;
+      background: #fff; border: 1px solid rgba(23, 23, 23, 0.08);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .sku img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; background: #eee; }
+    .sku .spec { font-size: 14px; margin: 0 0 4px; }
+    .sku .sku-price { font-size: 15px; font-weight: 600; color: #b45309; }
+    .sku .sku-price small { font-size: 12px; color: #9ca3af; font-weight: 400; margin-left: 6px; }
+    .sku .stock { margin-left: auto; font-size: 12px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <h1>PopDrop 商品详情预览</h1>
+  <p class="hint">同源请求 <code>/product/{id}</code>，默认 id=2001，可在地址栏加 <code>?id=2002</code></p>
+  <p id="status">加载中…</p>
+  <div id="detail"></div>
+
+  <script>
+    const statusEl = document.getElementById('status');
+    const detailEl = document.getElementById('detail');
+    const id = new URLSearchParams(location.search).get('id') || '2001';
+
+    function priceText(sku) {
+      return '¥' + sku.price + (sku.originalPrice ? ' <small>原价 ¥' + sku.originalPrice + '</small>' : '');
+    }
+
+    function render(item) {
+      const images = (item.images || []).map(function (src) {
+        return '<img src="' + src + '" alt="' + item.name + '" loading="lazy">';
+      }).join('');
+      const skus = (item.skus || []).map(function (sku) {
+        return [
+          '<div class="sku">',
+          '  <img src="' + sku.imageUrl + '" alt="' + sku.spec + '" loading="lazy">',
+          '  <div>',
+          '    <p class="spec">' + sku.spec + '</p>',
+          '    <p class="sku-price">' + priceText(sku) + '</p>',
+          '  </div>',
+          '  <span class="stock">库存 ' + sku.stock + '</span>',
+          '</div>'
+        ].join('');
+      }).join('');
+
+      detailEl.innerHTML = [
+        '<div class="detail">',
+        '  <img class="cover" src="' + item.coverUrl + '" alt="' + item.name + '">',
+        '  <div class="info">',
+        '    <h2>' + item.name + '</h2>',
+        '    <p class="meta">' + (item.brandName || '未知品牌') + ' · ' + (item.category || '') + ' · ' + (item.subtitle || '') + '</p>',
+        '    <p class="price">SKU 价格见下方</p>',
+        '    <p class="desc">' + (item.description || '暂无描述') + '</p>',
+        '    <h3 class="section-title">轮播图</h3>',
+        '    <div class="gallery">' + images + '</div>',
+        '    <h3 class="section-title">SKU 列表</h3>',
+        '    <div class="sku-list">' + skus + '</div>',
+        '  </div>',
+        '</div>'
+      ].join('');
+    }
+
+    fetch('/product/' + encodeURIComponent(id))
+      .then(function (resp) { return resp.json(); })
+      .then(function (result) {
+        if (result.code !== '0') {
+          statusEl.textContent = '加载失败：' + result.message + '（' + result.code + '）';
+          return;
+        }
+        statusEl.textContent = '商品 ID：' + result.data.id;
+        render(result.data);
+      })
+      .catch(function (err) {
+        statusEl.textContent = '请求异常：' + err.message;
+      });
+  </script>
+</body>
+</html>
