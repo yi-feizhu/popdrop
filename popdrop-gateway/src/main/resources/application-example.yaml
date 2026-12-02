@@ -36,6 +36,12 @@ spring:
             - Path=/api/product/**
           filters:
             - StripPrefix=1
+        - id: popdrop-trade-drop
+          uri: lb://popdrop-trade
+          predicates:
+            - Path=/api/drop/**
+          filters:
+            - StripPrefix=1
         - id: popdrop-trade-images
           uri: lb://popdrop-trade
           predicates:

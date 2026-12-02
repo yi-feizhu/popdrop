@@ -45,6 +45,7 @@ public class JwtAuthGlobalFilter implements GlobalFilter, Ordered {
             "/api/user/register",
             "/api/user/login",
             "/api/product/**",
+            "/api/drop/**",
             "/images/**",
             "/actuator/**"
     );

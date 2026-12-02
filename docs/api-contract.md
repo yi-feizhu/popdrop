@@ -145,7 +145,7 @@ API 字段名为 `orderSource`，数据库列为 `order_source`，与券模板�
 
 | 枚举 | 值 |
 |---|---|
-| `dropType` | 0 纯抽签、1 纯抢购、2 混合 |
+| `saleType` | `PRIORITY` 优先购、`LOTTERY` 抽签、`FLASH` 余量抢购 |
 | `dropStatus` | 0 待发布、1 预约中、2 报名中、3 开售中、4 已结束、5 已取消 |
 | `lotteryStatus` | 0 已报名、1 已中签、2 未中签、3 已购买、4 已放弃 |
 
@@ -287,7 +287,7 @@ API 字段名为 `orderSource`，数据库列为 `order_source`，与券模板�
           "eventId": 1001,
           "title": "奶油熊 · 黄帽兜限定发售",
           "brandName": "POPLAB",
-          "dropType": 2,
+          "saleType": "LOTTERY",
           "dropStatus": 3,
           "saleStartTime": "2026-12-01T20:00:00+08:00",
           "coverUrl": "https://cdn.example.com/product-01.jpg"
@@ -314,7 +314,7 @@ API 字段名为 `orderSource`，数据库列为 `order_source`，与券模板�
   "brandName": "POPLAB",
   "productId": 2001,
   "productName": "奶油熊 · 黄帽兜限定款",
-  "dropType": 2,
+  "saleType": "LOTTERY",
   "dropStatus": 3,
   "priorityStartTime": "2026-12-01T19:30:00+08:00",
   "lotteryStartTime": "2026-12-01T20:00:00+08:00",
@@ -692,7 +692,7 @@ SKU 关键字段：`skuCode`、`skuName`、`specJson`、`price`、`status`。
 
 #### GET `/api/admin/drop-event/page`
 
-参数：`keyword`、`status`、`dropType`、`date`、`current`、`size`。
+参数：`keyword`、`status`、`saleType`、`date`、`current`、`size`。
 
 #### POST `/api/admin/drop-event`
 
@@ -701,7 +701,7 @@ SKU 关键字段：`skuCode`、`skuName`、`specJson`、`price`、`status`。
   "brandId": 3001,
   "productId": 2001,
   "title": "奶油熊 · 黄帽兜限定发售",
-  "dropType": 2,
+  "saleType": "LOTTERY",
   "priorityStartTime": "2026-12-01T19:30:00+08:00",
   "lotteryStartTime": "2026-12-01T20:00:00+08:00",
   "lotteryEndTime": "2026-12-01T21:00:00+08:00",
