@@ -1,24 +1,34 @@
 package com.popdrop.trade.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.popdrop.framework.common.exception.BizException;
 import com.popdrop.framework.common.result.ResultCode;
 import com.popdrop.trade.dao.entity.BrandDO;
 import com.popdrop.trade.dao.entity.DropEventDO;
+import com.popdrop.trade.dao.entity.DropEventSkuDO;
 import com.popdrop.trade.dao.entity.ProductDO;
+import com.popdrop.trade.dao.entity.ProductSkuDO;
 import com.popdrop.trade.dao.mapper.BrandMapper;
 import com.popdrop.trade.dao.mapper.DropEventMapper;
+import com.popdrop.trade.dao.mapper.DropEventSkuMapper;
 import com.popdrop.trade.dao.mapper.ProductMapper;
+import com.popdrop.trade.dao.mapper.ProductSkuMapper;
 import com.popdrop.trade.dto.req.DropCalendarQueryReqDTO;
 import com.popdrop.trade.dto.resp.DropCalendarRespDTO;
 import com.popdrop.trade.dto.resp.DropEventBriefRespDTO;
+import com.popdrop.trade.dto.resp.DropEventDetailRespDTO;
+import com.popdrop.trade.dto.resp.DropEventSkuRespDTO;
 import com.popdrop.trade.service.DropService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -50,6 +60,8 @@ public class DropServiceImpl extends ServiceImpl<DropEventMapper, DropEventDO> i
 
     private final ProductMapper productMapper;
     private final BrandMapper brandMapper;
+    private final ProductSkuMapper productSkuMapper;
+    private final DropEventSkuMapper dropEventSkuMapper;
 
     /**
      * 发售日历查询
@@ -109,6 +121,108 @@ public class DropServiceImpl extends ServiceImpl<DropEventMapper, DropEventDO> i
                         .build())
                 .collect(Collectors.toList());
         return DropCalendarRespDTO.builder().days(days).build();
+    }
+
+    /**
+     * 查询发售场次详情
+     *
+     * @param eventId 场次 ID
+     * @return 场次详情，包含商品、品牌与 SKU 库存
+     */
+    @Override
+    @Transactional(readOnly = true)
+    public DropEventDetailRespDTO findEventById(Long eventId) {
+        DropEventDO event = getById(eventId);
+        if (event == null) {
+            throw new BizException(ResultCode.DROP_EVENT_NOT_FOUND);
+        }
+
+        // 商品与品牌允许缺失，缺失时返回空串，保证场次详情本身可打开
+        ProductDO product = productMapper.selectById(event.getProductId());
+        BrandDO brand = product == null ? null : brandMapper.selectById(product.getBrandId());
+
+        List<DropEventSkuDO> eventSkus = dropEventSkuMapper.selectList(
+                new LambdaQueryWrapper<DropEventSkuDO>()
+                        .eq(DropEventSkuDO::getEventId, eventId)
+                        .orderByAsc(DropEventSkuDO::getSkuId));
+
+        return DropEventDetailRespDTO.builder()
+                .eventId(event.getId())
+                .eventNo(event.getEventNo())
+                .title(event.getTitle())
+                .coverUrl(event.getCoverImage())
+                .saleType(event.getSaleType())
+                .dropStatus(event.getStatus())
+                .saleStartTime(formatTime(event.getSaleStart()))
+                .saleEndTime(formatTime(event.getSaleEnd()))
+                .drawTime(formatTime(event.getDrawTime()))
+                .couponSupported(event.getCouponSupported())
+                .orderExpireMinutes(event.getOrderExpireMinutes())
+                .payDeadlineMinutes(event.getPayDeadlineMinutes())
+                .totalStock(event.getTotalStock())
+                .productId(event.getProductId())
+                .productName(product == null ? "" : product.getName())
+                .productSubtitle(product == null ? "" : product.getSubtitle())
+                .category(product == null ? "" : product.getCategory())
+                .brandId(product == null ? null : product.getBrandId())
+                .brandName(brand == null ? "" : brand.getBrandName())
+                .skus(buildSkuRespList(eventSkus))
+                .build();
+    }
+
+    /**
+     * 批量组装场次 SKU 返回对象，避免逐条查询商品 SKU
+     *
+     * @param eventSkus 场次 SKU 库存列表
+     * @return 场次 SKU 返回列表
+     */
+    private List<DropEventSkuRespDTO> buildSkuRespList(List<DropEventSkuDO> eventSkus) {
+        if (eventSkus.isEmpty()) {
+            return List.of();
+        }
+        Set<Long> skuIds = eventSkus.stream()
+                .map(DropEventSkuDO::getSkuId)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+        Map<Long, ProductSkuDO> skuMap = skuIds.isEmpty()
+                ? Map.of()
+                : productSkuMapper.selectBatchIds(skuIds).stream()
+                        .collect(Collectors.toMap(ProductSkuDO::getId, Function.identity()));
+
+        return eventSkus.stream().map(eventSku -> {
+            ProductSkuDO sku = skuMap.get(eventSku.getSkuId());
+            return DropEventSkuRespDTO.builder()
+                    .skuId(eventSku.getSkuId())
+                    .spec(sku == null ? "" : sku.getSpec())
+                    .price(sku == null ? "" : formatPrice(sku.getPrice()))
+                    .originalPrice(sku == null ? "" : formatPrice(sku.getOriginalPrice()))
+                    .imageUrl(sku == null ? "" : sku.getImage())
+                    .totalStock(eventSku.getTotalStock())
+                    .availableStock(eventSku.getAvailableStock())
+                    .soldStock(eventSku.getSoldStock())
+                    .limitPerUser(eventSku.getLimitPerUser())
+                    .build();
+        }).collect(Collectors.toList());
+    }
+
+    /**
+     * 格式化时间，空值返回 null
+     *
+     * @param time 时间
+     * @return 格式化后的时间字符串
+     */
+    private String formatTime(LocalDateTime time) {
+        return time == null ? null : time.format(TIME_FORMATTER);
+    }
+
+    /**
+     * 格式化金额，空值返回空串
+     *
+     * @param price 金额
+     * @return 两位小数字符串
+     */
+    private String formatPrice(BigDecimal price) {
+        return price == null ? "" : price.setScale(2, RoundingMode.HALF_UP).toPlainString();
     }
 
     /**

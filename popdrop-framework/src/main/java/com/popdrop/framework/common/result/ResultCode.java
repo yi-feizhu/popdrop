@@ -20,6 +20,8 @@ public enum ResultCode {
 
     PRODUCT_NOT_FOUND("A0201", "商品不存在"),
 
+    DROP_EVENT_NOT_FOUND("A0301", "发售场次不存在"),
+
     SYSTEM_BUSY("B0001", "系统繁忙，请稍后重试"),
     DB_ERROR("B0101", "数据库异常"),
     CACHE_ERROR("B0201", "缓存异常"),

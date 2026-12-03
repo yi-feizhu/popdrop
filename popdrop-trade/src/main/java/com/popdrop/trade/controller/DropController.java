@@ -3,6 +3,7 @@ package com.popdrop.trade.controller;
 import com.popdrop.framework.common.result.Result;
 import com.popdrop.trade.dto.req.DropCalendarQueryReqDTO;
 import com.popdrop.trade.dto.resp.DropCalendarRespDTO;
+import com.popdrop.trade.dto.resp.DropEventDetailRespDTO;
 import com.popdrop.trade.service.DropService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -10,6 +11,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -35,5 +37,17 @@ public class DropController {
     @GetMapping("/calendar")
     public Result<DropCalendarRespDTO> calendar(@Valid DropCalendarQueryReqDTO requestParam) {
         return Result.success(dropService.calendar(requestParam));
+    }
+
+    /**
+     * 发售场次详情查询
+     *
+     * @param eventId 场次 ID
+     * @return 场次详情，包含商品、品牌与 SKU 库存
+     */
+    @Operation(summary = "场次详情")
+    @GetMapping("/{eventId}")
+    public Result<DropEventDetailRespDTO> detail(@PathVariable Long eventId) {
+        return Result.success(dropService.findEventById(eventId));
     }
 }
