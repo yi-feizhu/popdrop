@@ -58,6 +58,16 @@ public class DropServiceImpl extends ServiceImpl<DropEventMapper, DropEventDO> i
      */
     private static final int MAX_RANGE_DAYS = 31;
 
+    /**
+     * 即将开售默认返回条数
+     */
+    private static final int DEFAULT_UPCOMING_LIMIT = 4;
+
+    /**
+     * 即将开售最大返回条数
+     */
+    private static final int MAX_UPCOMING_LIMIT = 10;
+
     private final ProductMapper productMapper;
     private final BrandMapper brandMapper;
     private final ProductSkuMapper productSkuMapper;
@@ -121,6 +131,46 @@ public class DropServiceImpl extends ServiceImpl<DropEventMapper, DropEventDO> i
                         .build())
                 .collect(Collectors.toList());
         return DropCalendarRespDTO.builder().days(days).build();
+    }
+
+    /**
+     * 查询即将开售场次列表
+     *
+     * @param limit 返回条数，为空默认 4
+     * @return 按开售时间升序的场次列表
+     */
+    @Override
+    @Transactional(readOnly = true)
+    public List<DropEventBriefRespDTO> upcomingList(Integer limit) {
+        // 内部调用可能绕过参数校验，这里再收敛一次范围，同时避免 LIMIT 拼入非法值
+        int size = limit == null ? DEFAULT_UPCOMING_LIMIT : Math.max(1, Math.min(MAX_UPCOMING_LIMIT, limit));
+
+        // 只取尚未开售的场次：预约中、报名中，且开售时间晚于当前时间
+        List<DropEventDO> events = lambdaQuery()
+                .in(DropEventDO::getStatus, 1, 2)
+                .gt(DropEventDO::getSaleStart, LocalDateTime.now())
+                .orderByAsc(DropEventDO::getSaleStart)
+                .last("LIMIT " + size)
+                .list();
+        if (events.isEmpty()) {
+            return List.of();
+        }
+
+        Map<Long, ProductDO> productMap = loadProducts(events);
+        Map<Long, String> brandNameMap = loadBrandNames(productMap.values());
+        return events.stream().map(event -> {
+            ProductDO product = productMap.get(event.getProductId());
+            String brandName = product == null ? "" : brandNameMap.getOrDefault(product.getBrandId(), "");
+            return DropEventBriefRespDTO.builder()
+                    .eventId(event.getId())
+                    .title(event.getTitle())
+                    .brandName(brandName)
+                    .saleType(event.getSaleType())
+                    .dropStatus(event.getStatus())
+                    .saleStartTime(event.getSaleStart() == null ? null : event.getSaleStart().format(TIME_FORMATTER))
+                    .coverUrl(event.getCoverImage())
+                    .build();
+        }).collect(Collectors.toList());
     }
 
     /**
