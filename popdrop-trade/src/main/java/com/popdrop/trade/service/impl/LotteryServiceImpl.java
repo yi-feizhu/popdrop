@@ -10,6 +10,7 @@ import com.popdrop.trade.dao.mapper.DropEventMapper;
 import com.popdrop.trade.dao.mapper.LotteryEntryMapper;
 import com.popdrop.trade.dto.req.LotteryEntryReqDTO;
 import com.popdrop.trade.dto.resp.LotteryEntryRespDTO;
+import com.popdrop.trade.dto.resp.LotteryResultRespDTO;
 import com.popdrop.trade.service.LotteryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DuplicateKeyException;
@@ -85,5 +86,46 @@ public class LotteryServiceImpl extends ServiceImpl<LotteryEntryMapper, LotteryE
                 .status(entry.getStatus())
                 .estimatedDrawTime(event.getDrawTime() == null ? null : event.getDrawTime().format(TIME_FORMATTER))
                 .build();
+    }
+
+    /**
+     * 查询抽签结果
+     *
+     * @param eventId 场次 ID
+     * @param userId  用户 ID
+     * @return 报名与中签结果，未报名时 entered 为 false
+     */
+    @Override
+    @Transactional(readOnly = true)
+    public LotteryResultRespDTO findResult(Long eventId, Long userId) {
+        DropEventDO event = dropEventMapper.selectById(eventId);
+        if (event == null || !"LOTTERY".equals(event.getSaleType())) {
+            throw new BizException(ResultCode.DROP_EVENT_NOT_FOUND);
+        }
+
+        LotteryEntryDO entry = lambdaQuery()
+                .eq(LotteryEntryDO::getEventId, eventId)
+                .eq(LotteryEntryDO::getUserId, userId)
+                .one();
+        if (entry == null) {
+            return LotteryResultRespDTO.builder().entered(false).build();
+        }
+        return LotteryResultRespDTO.builder()
+                .entered(true)
+                .status(entry.getStatus())
+                .winTime(formatTime(entry.getWinTime()))
+                .payDeadline(formatTime(entry.getPayDeadline()))
+                .orderNo(entry.getOrderNo())
+                .build();
+    }
+
+    /**
+     * 格式化时间，空值返回 null
+     *
+     * @param time 时间
+     * @return 格式化后的时间字符串
+     */
+    private String formatTime(LocalDateTime time) {
+        return time == null ? null : time.format(TIME_FORMATTER);
     }
 }
