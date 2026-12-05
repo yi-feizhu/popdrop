@@ -21,6 +21,9 @@ public enum ResultCode {
     PRODUCT_NOT_FOUND("A0201", "商品不存在"),
 
     DROP_EVENT_NOT_FOUND("A0301", "发售场次不存在"),
+    DROP_NOT_STARTED("A0302", "场次未开始"),
+    ENTRY_DUPLICATE("A0306", "重复报名"),
+    ENTRY_CLOSED("A0307", "报名已截止"),
 
     SYSTEM_BUSY("B0001", "系统繁忙，请稍后重试"),
     DB_ERROR("B0101", "数据库异常"),
